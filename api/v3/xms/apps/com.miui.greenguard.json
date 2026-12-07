@@ -7,7 +7,7 @@
   "apkName": "安全守护服务",
   "releaseDate": "2026-11-04",
   "latestVersion": "1420261011",
-  "recordCount": 103,
+  "recordCount": 102,
   "deviceCount": 71,
   "os": [
     "OS3",
@@ -128,42 +128,6 @@
           "isLatest": false,
           "romVersions": [
             "OS4.0.9.0.XFPCNXM"
-          ]
-        }
-      ]
-    },
-    {
-      "version": "D02",
-      "os": "OS4",
-      "appVersion": "1420261010",
-      "type": "fold",
-      "pushDate": "2026-11-04",
-      "isLatest": true,
-      "apkName": "安全守护服务",
-      "file": "greenguard-3.14.10.09.00-fold-universal-14abe097dd.apk",
-      "releaseDate": "2026-11-04",
-      "size": 45273367,
-      "md5": "14abe097dd0f266aaa325d22e502f772",
-      "sha256": "b077749f45485665f7564f2178c063724ed87e2f",
-      "logs": [],
-      "recordCount": 2,
-      "devices": [
-        {
-          "device": "lhasa",
-          "codename": "lhasa",
-          "name": {
-            "zh": "小米 18 Fold",
-            "en": "Xiaomi 18 Fold"
-          },
-          "code": "lhasa",
-          "region": "cn",
-          "zone": 1,
-          "android": "17.0",
-          "pushDate": "2026-11-04",
-          "isLatest": true,
-          "romVersions": [
-            "OS4.0.31.0.XPNCNXM",
-            "OS4.0.26.0.XPNCNXM"
           ]
         }
       ]
@@ -852,23 +816,6 @@
           ]
         },
         {
-          "device": "flame",
-          "codename": "flame",
-          "name": {
-            "zh": "Redmi 14R 5G / POCO M7 5G",
-            "en": "Redmi 14R 5G / POCO M7 5G"
-          },
-          "code": "flame",
-          "region": "cn",
-          "zone": 1,
-          "android": "16.0",
-          "pushDate": "2026-07-28",
-          "isLatest": true,
-          "romVersions": [
-            "OS3.0.303.0.WGUCNXM"
-          ]
-        },
-        {
           "device": "socrates",
           "codename": "socrates",
           "name": {
@@ -1333,6 +1280,23 @@
           ]
         },
         {
+          "device": "flame",
+          "codename": "flame",
+          "name": {
+            "zh": "Redmi 14R 5G / POCO M7 5G",
+            "en": "Redmi 14R 5G / POCO M7 5G"
+          },
+          "code": "flame",
+          "region": "cn",
+          "zone": 1,
+          "android": "16.0",
+          "pushDate": "2026-07-28",
+          "isLatest": false,
+          "romVersions": [
+            "OS3.0.303.0.WGUCNXM"
+          ]
+        },
+        {
           "device": "tornado",
           "codename": "tornado",
           "name": {
@@ -1500,6 +1464,41 @@
           "isLatest": false,
           "romVersions": [
             "OS3.0.311.0.WPSCNXM"
+          ]
+        }
+      ]
+    },
+    {
+      "version": "D02",
+      "os": "OS4",
+      "appVersion": "1420261010",
+      "type": "fold",
+      "pushDate": "2026-11-04",
+      "isLatest": false,
+      "apkName": "安全守护服务",
+      "file": "greenguard-3.14.10.09.00-fold-universal-14abe097dd.apk",
+      "releaseDate": "2026-11-04",
+      "size": 45273367,
+      "md5": "14abe097dd0f266aaa325d22e502f772",
+      "sha256": "b077749f45485665f7564f2178c063724ed87e2f",
+      "logs": [],
+      "recordCount": 1,
+      "devices": [
+        {
+          "device": "lhasa",
+          "codename": "lhasa",
+          "name": {
+            "zh": "小米 18 Fold",
+            "en": "Xiaomi 18 Fold"
+          },
+          "code": "lhasa",
+          "region": "cn",
+          "zone": 1,
+          "android": "17.0",
+          "pushDate": "2026-11-04",
+          "isLatest": false,
+          "romVersions": [
+            "OS4.0.26.0.XPNCNXM"
           ]
         }
       ]
