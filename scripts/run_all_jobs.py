@@ -19,6 +19,7 @@ SCRIPTS = [
 	"ota_full.py",
 	"backfill_xms_release_dates.py",
 	"xfu_full.py",
+	"mut_rss.py",
 	"mgc_fastboot.py",
 	"get_current_fastboot.py",
 	"aspatch.py",
