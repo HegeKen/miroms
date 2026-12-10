@@ -33,9 +33,9 @@ currentStable = [
 		'rosemary_p', 'rothko', 'ruan', 'rubens', 'ruby', 'ruyi', 'sapphire', 'sapphiren', 'sea', 'selene', 'serenity',
 		'sheng', 'shennong', 'shennong_t', 'shuntian', 'sky', 'socrates', 'somalia', 'songyuan', 'spark', 'spes', 'spesn',
 		'spinel', 'spring', 'star', 'steppe', 'sunstone', 'sweet', 'sweet_k6a', 'taiko', 'tanzanite', 'taoyao', 'tapas',
-		'thor', 'thyme', 'topaz', 'tornado', 'turner', 'uke', 'umi', 'unicorn', 'venus', 'vermeer', 'veux', 'vida', 'vili',
-		'violin', 'viva', 'warhol', 'warm', 'warsaw', 'water', 'xaga', 'xuanyuan', 'xun', 'yili', 'yingtian', 'yudi', 'yuechu',
-		'yunluo', 'yupei', 'zephyr', 'zeus', 'zijin', 'zircon', 'ziyi', 'zizhan', 'zorn'
+		'thor', 'thyme', 'topaz', 'tornado', 'turner', 'uke', 'umi', 'unicorn', 'venice', 'venus', 'vermeer', 'veux', 'vida',
+		'vili', 'violin', 'viva', 'warhol', 'warm', 'warsaw', 'water', 'xaga', 'xuanyuan', 'xun', 'yili', 'yingtian', 'yudi',
+		'yuechu', 'yunluo', 'yupei', 'zephyr', 'zeus', 'zijin', 'zircon', 'ziyi', 'zizhan', 'zorn'
 ]
 
 # order: 设备排序顺序
@@ -90,11 +90,11 @@ fullDevices = [
 	'shennong_t', 'shiva', 'shuntian', 'sirius', 'sky', 'socrates', 'somalia', 'songyuan', 'spark', 'spes', 'spesn',
 	'spinel', 'spring', 'star', 'steppe', 'sunstone', 'surya', 'sweet', 'sweet_k6a', 'taiko', 'tanzanite', 'taoyao',
 	'tapas', 'taurus', 'thor', 'thyme', 'tiare', 'tiffany', 'tissot', 'toco', 'topaz', 'tornado', 'tucana', 'tulip',
-	'turner', 'ugg', 'ugglite', 'uke', 'umi', 'unicorn', 'ursa', 'vangogh', 'vayu', 'vela', 'venus', 'vermeer', 'veux',
-	'vida', 'vili', 'vince', 'violet', 'violin', 'virgo', 'virgo_lte_ct', 'viva', 'warhol', 'warm', 'warsaw', 'water',
-	'wayne', 'whyred', 'willow', 'wt86047', 'wt86047_pro', 'wt88047', 'wt88047_pro', 'wt93007', 'wt93807', 'wt96007',
-	'wt98007', 'xaga', 'xuanyuan', 'xun', 'yili', 'yingtian', 'ysl', 'yudi', 'yuechu', 'yunluo', 'yupei', 'zephyr', 'zeus',
-	'zijin', 'zircon', 'ziyi', 'zizhan', 'zorn'
+	'turner', 'ugg', 'ugglite', 'uke', 'umi', 'unicorn', 'ursa', 'vangogh', 'vayu', 'vela', 'venice', 'venus', 'vermeer',
+	'veux', 'vida', 'vili', 'vince', 'violet', 'violin', 'virgo', 'virgo_lte_ct', 'viva', 'warhol', 'warm', 'warsaw',
+	'water', 'wayne', 'whyred', 'willow', 'wt86047', 'wt86047_pro', 'wt88047', 'wt88047_pro', 'wt93007', 'wt93807',
+	'wt96007', 'wt98007', 'xaga', 'xuanyuan', 'xun', 'yili', 'yingtian', 'ysl', 'yudi', 'yuechu', 'yunluo', 'yupei',
+	'zephyr', 'zeus', 'zijin', 'zircon', 'ziyi', 'zizhan', 'zorn'
 ]
 
 # flags: 设备标志到设备代号的映射
@@ -4535,6 +4535,7 @@ flags = {
 	'VAYU_TW_GLOBAL': 'vayu',
 	'VELA': 'vela',
 	'VENICE': 'venice',
+	'VENICE_DEMO': 'venice',
 	'VENUS': 'venus',
 	'VENUSEEAGLOBAL': 'venus',
 	'VENUSEEAGlobal': 'venus',
@@ -6981,6 +6982,7 @@ flags = {
 	'vayu_tw_global': 'vayu',
 	'vela': 'vela',
 	'venice': 'venice',
+	'venice_demo': 'venice',
 	'venus': 'venus',
 	'venus_eea_global': 'venus',
 	'venus_eea_hg_global': 'venus',
