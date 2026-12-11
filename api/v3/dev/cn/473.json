@@ -38,17 +38,17 @@
   "suspended": [],
   "devices": [
     {
-      "device": "cepheus",
-      "name": {
-        "zh": "小米 9",
-        "en": "Mi 9"
-      }
-    },
-    {
       "device": "davinci",
       "name": {
         "zh": "小米 9T / Redmi K20",
         "en": "Mi 9T / Redmi K20"
+      }
+    },
+    {
+      "device": "cepheus",
+      "name": {
+        "zh": "小米 9",
+        "en": "Mi 9"
       }
     },
     {
@@ -201,6 +201,18 @@
   ],
   "roms": [
     {
+      "device": "davinci",
+      "name": {
+        "zh": "小米 9T / Redmi K20",
+        "en": "Mi 9T / Redmi K20"
+      },
+      "version": "20.10.22",
+      "android": "11.0",
+      "release": "2026-12-11",
+      "recovery": "miui_DAVINCI_20.10.22_137d7387ae_11.0.zip",
+      "fastboot": "davinci_images_20.10.22_20201022.0000.00_11.0_cn_e4450bfd89.tgz"
+    },
+    {
       "device": "cepheus",
       "name": {
         "zh": "小米 9",
@@ -211,18 +223,6 @@
       "release": "",
       "recovery": "miui_CEPHEUS_20.10.22_cf2581c3dc_10.0.zip",
       "fastboot": ""
-    },
-    {
-      "device": "davinci",
-      "name": {
-        "zh": "小米 9T / Redmi K20",
-        "en": "Mi 9T / Redmi K20"
-      },
-      "version": "20.10.22",
-      "android": "11.0",
-      "release": "",
-      "recovery": "miui_DAVINCI_20.10.22_137d7387ae_11.0.zip",
-      "fastboot": "davinci_images_20.10.22_20201022.0000.00_11.0_cn_e4450bfd89.tgz"
     },
     {
       "device": "raphael",

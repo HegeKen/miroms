@@ -50,6 +50,13 @@
   "suspended": [],
   "devices": [
     {
+      "device": "babylon",
+      "name": {
+        "zh": "小米 MIX Fold 3",
+        "en": "Xiaomi MIX Fold 3"
+      }
+    },
+    {
       "device": "venus",
       "name": {
         "zh": "小米 11",
@@ -141,13 +148,6 @@
       }
     },
     {
-      "device": "babylon",
-      "name": {
-        "zh": "小米 MIX Fold 3",
-        "en": "Xiaomi MIX Fold 3"
-      }
-    },
-    {
       "device": "dagu",
       "name": {
         "zh": "小米平板 5 Pro 12.4",
@@ -205,6 +205,18 @@
     }
   ],
   "roms": [
+    {
+      "device": "babylon",
+      "name": {
+        "zh": "小米 MIX Fold 3",
+        "en": "Xiaomi MIX Fold 3"
+      },
+      "version": "V14.0.23.8.21.DEV",
+      "android": "13.0",
+      "release": "2026-12-11",
+      "recovery": "miui_BABYLON_V14.0.23.8.21.DEV_e02c394652_13.0.zip",
+      "fastboot": "babylon_images_V14.0.23.8.21.DEV_20230821.0000.00_13.0_cn_2a948cad54.tgz"
+    },
     {
       "device": "venus",
       "name": {
@@ -384,18 +396,6 @@
       "release": "",
       "recovery": "miui_ZIZHAN_V14.0.23.8.21.DEV_1f4f281309_13.0.zip",
       "fastboot": ""
-    },
-    {
-      "device": "babylon",
-      "name": {
-        "zh": "小米 MIX Fold 3",
-        "en": "Xiaomi MIX Fold 3"
-      },
-      "version": "V14.0.23.8.21.DEV",
-      "android": "13.0",
-      "release": "",
-      "recovery": "miui_BABYLON_V14.0.23.8.21.DEV_e02c394652_13.0.zip",
-      "fastboot": "babylon_images_V14.0.23.8.21.DEV_20230821.0000.00_13.0_cn_2a948cad54.tgz"
     },
     {
       "device": "dagu",

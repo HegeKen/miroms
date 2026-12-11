@@ -50,6 +50,20 @@
   "suspended": [],
   "devices": [
     {
+      "device": "cereus",
+      "name": {
+        "zh": "红米 6",
+        "en": "Redmi 6"
+      }
+    },
+    {
+      "device": "cactus",
+      "name": {
+        "zh": "红米 6A",
+        "en": "Redmi 6A"
+      }
+    },
+    {
       "device": "sagit",
       "name": {
         "zh": "小米 6",
@@ -124,20 +138,6 @@
       "name": {
         "zh": "小米 Play",
         "en": "Mi Play"
-      }
-    },
-    {
-      "device": "cereus",
-      "name": {
-        "zh": "红米 6",
-        "en": "Redmi 6"
-      }
-    },
-    {
-      "device": "cactus",
-      "name": {
-        "zh": "红米 6A",
-        "en": "Redmi 6A"
       }
     },
     {
@@ -226,6 +226,30 @@
     }
   ],
   "roms": [
+    {
+      "device": "cereus",
+      "name": {
+        "zh": "红米 6",
+        "en": "Redmi 6"
+      },
+      "version": "20.1.2",
+      "android": "9.0",
+      "release": "2026-12-11",
+      "recovery": "miui_HM6_20.1.2_2d008c78ec_9.0.zip",
+      "fastboot": "cereus_images_20.1.2_20200102.0000.00_9.0_cn_3da8e6a188.tgz"
+    },
+    {
+      "device": "cactus",
+      "name": {
+        "zh": "红米 6A",
+        "en": "Redmi 6A"
+      },
+      "version": "20.1.2",
+      "android": "9.0",
+      "release": "2026-12-11",
+      "recovery": "miui_HM6A_20.1.2_4bb9debbd8_9.0.zip",
+      "fastboot": "cactus_images_20.1.2_20200102.0000.00_9.0_cn_2a359fed81.tgz"
+    },
     {
       "device": "sagit",
       "name": {
@@ -357,30 +381,6 @@
       "release": "",
       "recovery": "miui_MIPLAY_20.1.2_11d38ecb83_8.1.zip",
       "fastboot": "lotus_images_20.1.2_20200102.0000.00_8.1_cn_9ee499219f.tgz"
-    },
-    {
-      "device": "cereus",
-      "name": {
-        "zh": "红米 6",
-        "en": "Redmi 6"
-      },
-      "version": "20.1.2",
-      "android": "9.0",
-      "release": "",
-      "recovery": "miui_HM6_20.1.2_2d008c78ec_9.0.zip",
-      "fastboot": "cereus_images_20.1.2_20200102.0000.00_9.0_cn_3da8e6a188.tgz"
-    },
-    {
-      "device": "cactus",
-      "name": {
-        "zh": "红米 6A",
-        "en": "Redmi 6A"
-      },
-      "version": "20.1.2",
-      "android": "9.0",
-      "release": "",
-      "recovery": "miui_HM6A_20.1.2_4bb9debbd8_9.0.zip",
-      "fastboot": "cactus_images_20.1.2_20200102.0000.00_9.0_cn_2a359fed81.tgz"
     },
     {
       "device": "sakura",

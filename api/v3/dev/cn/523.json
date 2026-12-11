@@ -62,6 +62,13 @@
   "suspended": [],
   "devices": [
     {
+      "device": "cepheus",
+      "name": {
+        "zh": "小米 9",
+        "en": "Mi 9"
+      }
+    },
+    {
       "device": "cas",
       "name": {
         "zh": "小米 10 至尊纪念版",
@@ -122,13 +129,6 @@
       "name": {
         "zh": "小米 Civi",
         "en": "Xiaomi Civi"
-      }
-    },
-    {
-      "device": "cepheus",
-      "name": {
-        "zh": "小米 9",
-        "en": "Mi 9"
       }
     },
     {
@@ -330,6 +330,18 @@
   ],
   "roms": [
     {
+      "device": "cepheus",
+      "name": {
+        "zh": "小米 9",
+        "en": "Mi 9"
+      },
+      "version": "21.11.24",
+      "android": "11.0",
+      "release": "2026-12-11",
+      "recovery": "miui_CEPHEUS_21.11.24_d1e07cc091_11.0.zip",
+      "fastboot": "cepheus_images_21.11.24_20211124.0000.00_11.0_cn_13caf2bd0f.tgz"
+    },
+    {
       "device": "cas",
       "name": {
         "zh": "小米 10 至尊纪念版",
@@ -436,18 +448,6 @@
       "release": "",
       "recovery": "miui_MONA_21.11.24_a6b30457d9_12.0.zip",
       "fastboot": ""
-    },
-    {
-      "device": "cepheus",
-      "name": {
-        "zh": "小米 9",
-        "en": "Mi 9"
-      },
-      "version": "21.11.24",
-      "android": "11.0",
-      "release": "",
-      "recovery": "miui_CEPHEUS_21.11.24_d1e07cc091_11.0.zip",
-      "fastboot": "cepheus_images_21.11.24_20211124.0000.00_11.0_cn_13caf2bd0f.tgz"
     },
     {
       "device": "davinci",
