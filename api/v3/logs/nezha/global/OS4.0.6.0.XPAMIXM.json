@@ -1,5 +1,17 @@
 {
-  "logs_zh": null,
+  "logs_zh": {
+    "系统": [
+      "修复 部分场景下应用闪退的问题",
+      "修复 部分场景下全面屏手势从边缘侧滑返回异常的问题",
+      "修复 部分场景下通话拨出、挂断异常的问题",
+      "修复 部分场景下通知栏下拉与收起异常的问题",
+      "修复 部分场景下桌面卡顿的问题",
+      "修复 部分场景下键盘输入法输入异常的问题",
+      "修复 分屏场景下偶现旋转屏幕时显示异常的问题",
+      "修复 部分场景下自动亮度调节异常的问题",
+      "合入 2026 年 12 月安全补丁，增强系统安全"
+    ]
+  },
   "logs_en": {
     "System": [
       "Fix: Apps crashed in some scenarios",
@@ -11,6 +23,250 @@
       "Fix: Occasional display issues when rotating the screen with Split screen on",
       "Fix: Auto brightness adjustment issues in some scenarios",
       "Updated the security patch to December 2026. Increased system security."
+    ]
+  },
+  "logs_zh_tw": {
+    "系統": [
+      "修復: 部分場景下應用程式閃退的問題",
+      "修復: 部分場景下全螢幕手勢從邊緣側滑返回異常的問題",
+      "修復: 部分場景下通話撥出、掛斷異常的問題",
+      "修復: 部分場景下通知列下拉與收起異常的問題",
+      "修復: 部分場景下桌面卡頓的問題",
+      "修復: 部分場景下鍵盤輸入法輸入異常的問題",
+      "修復: 分割螢幕場景下偶現旋轉螢幕時顯示異常的問題",
+      "修復: 部分場景下自動亮度調整異常的問題",
+      "合入 2026 年 12 月安全修補程式，增強系統安全"
+    ]
+  },
+  "logs_ja": {
+    "システム": [
+      "修正: 一部のシナリオでアプリがクラッシュしました",
+      "修正: 一部のシナリオで、画面の端から内側にスワイプして戻る操作が正しく機能しませんでした",
+      "修正: 一部のシナリオでの通話開始・終了に関する問題",
+      "修正: 一部のシナリオで、通知シェードを適切に開閉できませんでした",
+      "修正: 一部のシナリオでホーム画面が遅くなりました",
+      "修正: 一部のシナリオでのキーボード入力の問題",
+      "修正: 画面分割をオンにした状態で画面を回転させた際の、表示に関するときおりの問題",
+      "修正: 一部のシナリオでの自動明るさ調整の問題",
+      "セキュリティパッチを2026年12月にアップデートしました。システムのセキュリティが強化されました。"
+    ]
+  },
+  "logs_ko": {
+    "시스템": [
+      "수정: 일부 시나리오에서의 앱 충돌 문제",
+      "수정: 일부 시나리오에서 화면 가장자리에서 안쪽으로 스와이프하여 뒤로 이동하는 동작이 제대로 작동하지 않는 문제",
+      "수정: 일부 시나리오에서의 통화 발신 및 종료 관련 문제",
+      "수정: 일부 시나리오에서 알림 바가 제대로 열리거나 닫히지 않는 문제",
+      "수정: 일부 시나리오에서의 홈 화면 지연 문제",
+      "수정: 일부 시나리오에서 발생하는 키보드 입력 문제",
+      "수정: 분할 화면 사용 중 화면을 회전할 때 간혹 발생하는 표시 문제",
+      "수정: 일부 시나리오에서 발생하는 자동 밝기 조절 문제",
+      "보안패치 (2026#12) 업데이트됨. 시스템 보안이 향상되었습니다."
+    ]
+  },
+  "logs_ru": {
+    "Система": [
+      "Исправлено: В некоторых сценариях приложения аварийно завершали работу",
+      "Исправлено: В некоторых сценариях не работал должным образом жест возврата — свайп от края экрана внутрь",
+      "Исправлено: В некоторых сценариях возникали проблемы с совершением и завершением вызовов",
+      "Исправлено: В некоторых сценариях Шторка уведомлений не открывалась или не закрывалась должным образом",
+      "Исправлено: В некоторых сценариях Рабочий стол работал с задержками",
+      "Исправлено: В некоторых сценариях возникали проблемы с вводом с клавиатуры",
+      "Исправлено: При повороте экрана в режиме разделения экрана иногда возникали проблемы с отображением",
+      "Исправлено: В некоторых сценариях возникали проблемы с автоматической регулировкой яркости",
+      "Обновление системы безопасности (декабрь 2026 года). Улучшена безопасность системы."
+    ]
+  },
+  "logs_uk": {
+    "Система": [
+      "Виправлено: У деяких сценаріях програми аварійно завершували роботу.",
+      "Виправлено: У деяких сценаріях жест проведення від краю екрана до центру для повернення назад працював неправильно.",
+      "Виправлено: Проблеми зі здійсненням і завершенням викликів у деяких сценаріях.",
+      "Виправлено: У деяких сценаріях панель сповіщень не відкривалася або не закривалася належним чином.",
+      "Виправлено: У деяких сценаріях робочий стіл працював із затримками.",
+      "Виправлено: Проблеми з введенням з клавіатури в деяких сценаріях",
+      "Виправлено: Періодичні проблеми з відображенням під час повороту екрана в режимі Розділеного екрана.",
+      "Виправлено: Проблеми з автоматичним регулюванням яскравості в деяких сценаріях.",
+      "Оновлено патч безпеки за грудень 2026 року. Збільшено безпеку системи."
+    ]
+  },
+  "logs_pl": {
+    "System": [
+      "Naprawiono: Awarie aplikacji w niektórych sytuacjach",
+      "Naprawiono: Gest powrotu za pomocą przesunięcia wewnątrz z krawędzi ekranu nie działał prawidłowo w niektórych sytuacjach",
+      "Naprawiono: Problemy z nawiązywaniem i kończeniem połączeń w niektórych sytuacjach",
+      "Naprawiono: Problemy z prawidłowym otwieraniem i zamykaniem panelu powiadomień w niektórych sytuacjach",
+      "Naprawiono: Zacinanie się Ekranu głównego w niektórych sytuacjach",
+      "Naprawiono: Problemy z klawiaturą w niektórych sytuacjach",
+      "Naprawiono: Sporadyczne problemy z wyświetlaniem podczas obracania ekranu przy włączonym Podziale ekranu",
+      "Naprawiono: Problemy z automatyczną regulacją jasności w niektórych sytuacjach",
+      "Zaktualizowano Pakiet Bezpieczeństwa do grudnia 2026 r. Zwiększono bezpieczeństwo systemu."
+    ]
+  },
+  "logs_de": {
+    "System": [
+      "Beheben: Apps sind in einigen Szenarien abgestürzt",
+      "Beheben: Das Wischen nach innen vom Bildschirmrand zum Zurückgehen hat in einigen Szenarien nicht richtig funktioniert",
+      "Beheben: Probleme beim Tätigen und Beenden von Anrufen in einigen Szenarien",
+      "Beheben: Benachrichtigungsleiste konnte in einigen Szenarien nicht geöffnet oder geschlossen werden",
+      "Beheben: Startbildschirm hat in einigen Szenarien verzögert reagiert",
+      "Beheben: Probleme bei der Tastatureingabe in einigen Szenarien",
+      "Beheben: Gelegentliche Anzeigeprobleme beim Drehen des Bildschirms, wenn der Mehrfenster-Modus an ist",
+      "Beheben: Probleme bei der Anpassung der Auto-Helligkeit in einigen Szenarien"
+    ]
+  },
+  "logs_fr": {
+    "Système": [
+      "Réparé: Les applications plantaient dans certains scénarios",
+      "Réparé: Le balayage vers l’intérieur depuis le bord de l’écran pour revenir en arrière ne fonctionnait pas correctement dans certains scénarios",
+      "Réparé: Problèmes liés à l’émission et à la fin d’appels dans certains scénarios",
+      "Réparé: Le panneau de notification ne pouvait pas être ouvert ou fermé correctement dans certains scénarios",
+      "Réparé: L'écran d'accueil présentait des ralentissements dans certains scénarios",
+      "Réparé: Problèmes de saisie du clavier dans certains scénarios",
+      "Réparé: Problèmes d’affichage occasionnels lors de la rotation de l’écran avec le mode écran partagé activé",
+      "Réparé: Problèmes de réglage automatique de la luminosité dans certains scénarios",
+      "Mise à jour du correctif de sécurité en décembre 2026. Sécurité accrue du système."
+    ]
+  },
+  "logs_it": {
+    "Sistema": [
+      "Risolto: In alcuni casi le app si chiudevano in modo imprevisto",
+      "Risolto: In alcuni casi il gesto per tornare indietro scorrendo dal bordo dello schermo verso l'interno non funzionava correttamente",
+      "Risolto: Problemi nell'effettuare e terminare le chiamate in alcuni casi",
+      "Risolto: In alcuni casi non era possibile aprire o chiudere correttamente l'area delle notifiche",
+      "Risolto: In alcuni casi la schermata Home presentava rallentamenti",
+      "Risolto: Problemi di digitazione con la tastiera in alcuni casi",
+      "Risolto: Problemi di visualizzazione occasionali durante la rotazione dello schermo con Schermo diviso attivo",
+      "Risolto: Problemi con la regolazione automatica della luminosità in alcuni casi",
+      "Patch di sicurezza aggiornata a dicembre 2026. Migliorata la sicurezza del sistema."
+    ]
+  },
+  "logs_es": {
+    "Sistema": [
+      "Reparado: Las aplicaciones se cerraban inesperadamente en algunos escenarios",
+      "Reparado: Deslizar hacia adentro desde el borde de la pantalla para volver atrás no funcionaba correctamente en algunos escenarios",
+      "Reparado: Problemas al realizar y finalizar llamadas en algunos escenarios",
+      "Reparado: El panel de notificaciones no se podía abrir o cerrar correctamente en algunos escenarios",
+      "Reparado: La Pantalla de inicio presentaba retrasos en algunos escenarios",
+      "Reparado: Problemas al usar el teclado en algunos escenarios",
+      "Reparado: Problemas ocasionales de visualización al rotar la pantalla con la Pantalla dividida activada",
+      "Reparado: Problemas con el ajuste automático del brillo en algunos escenarios",
+      "Parche de seguridad actualizado a diciembre de 2026. Seguridad del sistema incrementada."
+    ]
+  },
+  "logs_pt": {
+    "Sistema": [
+      "Correção: Os apps travavam em algumas situações",
+      "Correção: Deslizar de fora para dentro a partir da borda da tela para voltar não funcionava corretamente em algumas situações",
+      "Correção: Problemas ao fazer e encerrar chamadas em alguns cenários",
+      "Correção: A Área de notificações não conseguia ser aberta ou fechada corretamente em algumas situações",
+      "Correção: A Tela inicial apresentava lentidão em algumas situações",
+      "Correção: Problemas com a entrada de dados pelo teclado em alguns cenários",
+      "Correção: Problemas ocasionais de exibição ao girar a tela com o modo de tela dividida ativado",
+      "Correção: Problemas com o ajuste automático de brilho em alguns cenários",
+      "Atualização do patch de segurança para dezembro de 2026. Segurança do sistema aprimorada."
+    ]
+  },
+  "logs_tr": {
+    "Sistem": [
+      "Onarım: Uygulamalar bazı senaryolarda çöktü",
+      "Onarım: Ekran kenarından içeri doğru kaydırarak geri gitme bazı senaryolarda düzgün çalışmadı",
+      "Onarım: Bazı senaryolarda arama yapma ve sonlandırma ile ilgili sorunlar",
+      "Onarım: Bildirim çubuğu bazı senaryolarda düzgün bir şekilde açılmadı veya kapatılmadı",
+      "Onarım: Ana ekran bazı senaryolarda gecikti",
+      "Onarım: Bazı senaryolarda klavye girişi ile ilgili sorunlar",
+      "Onarım: Ekran bölme modundayken ekran döndürüldüğünde zaman zaman ortaya çıkan görüntü sorunları",
+      "Onarım: Bazı senaryolarda otomatik parlaklığı ayarlama sorunları",
+      "Güvenlik Patch^i Aralık 2026^da güncellendi. Sistem güvenliği artırıldı."
+    ]
+  },
+  "logs_id": {
+    "Sistem": [
+      "Perbaikan: Aplikasi tertutup tiba-tiba dalam beberapa skenario",
+      "Perbaikan: Mengusap ke arah dalam dari tepi layar untuk kembali tidak berfungsi dengan baik dalam beberapa skenario",
+      "Perbaikan: Masalah saat melakukan dan mengakhiri panggilan dalam beberapa skenario",
+      "Perbaikan: Layar notifikasi tidak dapat dibuka atau ditutup dengan semestinya dalam beberapa skenario",
+      "Perbaikan: Layar utama tersendat dalam beberapa skenario",
+      "Perbaikan: Masalah pada input keyboard dalam beberapa skenario",
+      "Perbaikan: Masalah sesekali pada tampilan saat memutar layar dalam kondisi Layar split",
+      "Perbaikan: Masalah penyesuaian kecerahan otomatis dalam beberapa skenario",
+      "Patch keamanan diperbarui (Desember 2026). Keamanan sistem ditingkatkan."
+    ]
+  },
+  "logs_vi": {
+    "Hệ thống": [
+      "Sửa: Ứng dụng bị lỗi trong một số trường hợp",
+      "Sửa: Trượt từ cạnh của màn hình vào trong để quay lại không hoạt động đúng cách trong một số trường hợp.",
+      "Sửa: Vấn đề khi thực hiện và kết thúc cuộc gọi trong một số trường hợp",
+      "Sửa: Thanh thông báo không thể mở hoặc đóng đúng cách trong một số trường hợp",
+      "Sửa: Màn hình chính bị lag trong một số trường hợp",
+      "Sửa: Vấn đề với nhập bằng bàn phím trong một số trường hợp",
+      "Sửa: Thỉnh thoảng xảy ra vấn đề hiển thị khi xoay màn hình khi chế độ Chia màn hình đang bật",
+      "Sửa: Vấn đề điều chỉnh độ sáng tự động trong một số trường hợp",
+      "Cập nhật bản vá bảo mật đến tháng 12 năm 2026. Tăng cường bảo mật hệ thống."
+    ]
+  },
+  "logs_th": {
+    "ระบบ": [
+      "แก้ไข: แอปขัดข้องในบางสถานการณ์",
+      "แก้ไข: การปัดเข้าด้านในจากขอบหน้าจอเพื่อย้อนกลับทำงานไม่ถูกต้องในบางสถานการณ์",
+      "แก้ไข: ปัญหาในการโทรออกและวางสายในบางสถานการณ์",
+      "แก้ไข: ไม่สามารถเปิดหรือปิดแผงการแจ้งเตือนได้อย่างถูกต้องในบางสถานการณ์",
+      "แก้ไข: หน้าจอหลักมีอาการหน่วงในบางสถานการณ์",
+      "แก้ไข: ปัญหาเกี่ยวกับการป้อนข้อมูลด้วยแป้นพิมพ์ในบางสถานการณ์",
+      "แก้ไข: ปัญหาการแสดงผลเป็นครั้งคราวเมื่อหมุนหน้าจอขณะเปิดใช้หน้าจอแยก",
+      "แก้ไข: ปัญหาการปรับความสว่างอัตโนมัติในบางสถานการณ์",
+      "อัปเดตแพตช์ความปลอดภัยเป็นเดือนธันวาคม 2026 เพิ่มความปลอดภัยของระบบ"
+    ]
+  },
+  "logs_ar": {
+    "النظام": [
+      "الإصلاح: إغلاق التطبيقات بشكل مفاجئ في بعض الحالات",
+      "الإصلاح: مشاكب في الرجوع إلى الشاشة السابقة عند السحب من حافة الشاشة إلى الداخل في بعض الحالات",
+      "الإصلاح: مشاكل في إجراء المكالمات وإنهائها في بعض الحالات",
+      "الإصلاح: تعذر فتح لوحة الإشعارات أو إغلاقها بشكل صحيح في بعض الحالات",
+      "الإصلاح: بطء استجابة الشاشة الرئيسية في بعض الحالات",
+      "الإصلاح: مشاكل في الإدخال باستخدام لوحة المفاتيح في بعض الحالات",
+      "الإصلاح: مشاكل في العرض أحيانًا عند تدوير الشاشة أثناء استخدام وضع تقسيم الشاشة.",
+      "الإصلاح: مشاكل في ضبط السطوع تلقائيًا في بعض الحالات",
+      "تم تحديث تصحيح الأمان إلى ديسمبر 2026 لزيادة أمان النظام."
+    ]
+  },
+  "logs_in": {
+    "सिस्टम": [
+      "ठीक करें कुछ स्थितियों में ऐप्स क्रैश हो रहे हैं",
+      "ठीक करें कुछ स्थितियों में, वापस जाने के लिए स्क्रीन के किनारे से अंदर की ओर स्वाइप करना ठीक से काम नहीं कर रहा है",
+      "ठीक करें कुछ स्थितियों में कॉल करने और काटने से जुड़ी समस्याएं",
+      "ठीक करें कुछ मामलों में सूचना शेड को ठीक से खोला या बंद करने मए दिक्कतें आ रही हैं",
+      "ठीक करें कुछ स्थितियों में होम स्क्रीन लैग कर रही है",
+      "ठीक करें कुछ मामलों में कीबोर्ड इनपुट से जुड़ी समस्याएं",
+      "ठीक करें विभाजित स्क्रीन चालू होने पर स्क्रीन घुमाने पर कभी-कभी डिस्पले से जुड़ी समस्याएं आ रही हैं",
+      "ठीक करें कुछ स्थितियों में स्वतः चमक एडजस्टमेंट से जुड़ी समस्याएं",
+      "सुरक्षा पैच को दिसंबर 2026 से अपडेट किया गया है. सिस्टम की सुरक्षा बढ़ा दी गई है."
+    ]
+  },
+  "logs_ug": {
+    "سېستىما": [
+      "ئوڭشاش قىسمەن كۆرۈنۈشتە ئەپنىڭ تېز چېكىنىش مەسىلىسى",
+      "ئوڭشاش قىسمەن كۆرۈنۈشلەردە پۈتۈن ئېكرانلىق قول ئىشارىتى گىرۋەكتىن يانغا سىيرىغاندا بىنورماللىق مەسىلىسى",
+      "ئوڭشاش قىسمەن كۆرۈنۈشلەردە سۆزلىشىش، ئۈزۈۋېتىش بىنورمال مەسىلىلىرى",
+      "ئوڭشاش قىسمەن مۇھىتتا ئۇقتۇرۇش ئىستونىنى ئاستىغا سىيرىش ۋە يىغىش بىنورماللىق مەسىلىسى",
+      "ئوڭشاش قىسمەن كۆرۈنۈشلەردە ئېكران يۈزى قېتىۋېلىش مەسىلىسى",
+      "ئوڭشاش قىسمەن مۇھىتلاردىكى كونۇپكا تاختىسىدا كىرگۈزۈش بىنورماللىق مەسىلىسى",
+      "ئوڭشاش ئېكرانغا ئايرىلغان كۆرۈنۈشتە ئايلانما ئېكران تۇيۇقسىز بىنورماللىق مەسىلىسى",
+      "ئوڭشاش قىسمەن مۇھىتلاردا ئاپتوماتىك يورۇقلۇق بىنورمال بولۇش مەسىلىسى"
+    ]
+  },
+  "logs_bo": {
+    "མ་ལག": [
+      "ཉམས་གསོ།། རྣམ་པ་ཁ་ཤས་ཀྱི་འོག་ཏུ་ཕྱིར་ལྡོག་པའི་གནད་དོན་ཉེར་སྤྱོད་བྱེད་བཞིན་ཡོད།",
+      "ཉམས་གསོ།། རྣམ་པ་ཁ་ཤས་ཀྱི་འོག་ཏུ་ཕྱོགས་ཡོངས་ནས་ལག་བརྡ་དེ་མཐའ་འགྲམ་ནས་ཤུད་དེ་རྒྱུན་ལྡན་མིན་པའི་གནད་དོན་ལ་ཕྱིར་ལོག་པ་རེད།",
+      "ཉམས་གསོ།། རྣམ་པ་ཁ་ཤས་ཀྱི་འོག་ཏུ་ཁ་པར་གཏོང་བ་དང་རྒྱུན་ལྡན་མིན་པའི་གནད་དོན་ཁ་པར་གཏོང་བ།",
+      "ཉམས་གསོ།། རྣམ་པ་ཁ་ཤས་ཀྱི་འོག་ཏུ་བརྡ་སྦྱོར་རེའུ་མིག་འོག་ཏུ་འཐེན་པ་དང་བསྡུ་ལེན་བྱེད་པའི་རྒྱུན་ལྡན་མིན་པའི་གནད་དོན།",
+      "ཉམས་གསོ།། རྣམ་པ་ཁ་ཤས་ཀྱི་འོག་ཏུ་ཅོག་ངོས་ཁ་ཏུན་གྱི་གནད་དོན།",
+      "ཉམས་གསོ།། རྣམ་པ་ཁ་ཤས་འོག་མཐེབ་གཞོང་ནང་འཇུག་ཐབས་ནང་འཇུག་རྒྱུན་ལྡན་མིན་པའི་གནད་དོན།",
+      "ཉམས་གསོ།། འཆར་ངོས་དབྱེ་བའི་རྣམ་པའི་འོག་ཏུ་འཁོར་སྐྱོད་འཆར་ངོས་སྐབས་སུ་རྒྱུན་ལྡན་མིན་པའི་གནད་དོན་མངོན་ཡོད།",
+      "ཉམས་གསོ།། རྣམ་པ་ཁ་ཤས་ཀྱི་འོག་ཏུ་རང་འགུལ་གྱི་གསལ་ཚད་སྙོམས་སྒྲིག་རྒྱུན་ལྡན་མིན་པའི་གནད་དོན།"
     ]
   }
 }
