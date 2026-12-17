@@ -186,6 +186,68 @@
       ]
     },
     {
+      "id": "songyuan",
+      "brand": [
+        "REDMI"
+      ],
+      "device": {
+        "zh": "REDMI K100 Pro Max",
+        "en": "REDMI K100 Pro Max"
+      },
+      "name": {
+        "zh": "中国大陆Beta",
+        "en": "China Beta"
+      },
+      "region": "cn",
+      "carrier": [
+        "",
+        "chinatelecom",
+        "chinamobile",
+        "chinaunicom"
+      ],
+      "tags": {
+        "branch": "CnOB",
+        "tag": "CNXM",
+        "branchtag": "F",
+        "btag": "F"
+      },
+      "zone": "1",
+      "show": "1",
+      "ep": "0",
+      "roms": [
+        {
+          "miui": "OS4.0.100.1.XGNCNXM",
+          "os": "OS4",
+          "bigver": "HyperOS 4",
+          "android": "17.0",
+          "release": "2026-12-17",
+          "aspatch": "2026-12-01",
+          "recovery": "songyuan-ota_full-OS4.0.100.1.XGNCNXM-user-17.0-e8e2878a77.zip",
+          "fastboot": ""
+        },
+        {
+          "miui": "OS4.0.0.10.XGNCNXM",
+          "os": "OS4",
+          "bigver": "HyperOS 4",
+          "android": "17.0",
+          "release": "2026-09-22",
+          "aspatch": "2026-09-01",
+          "recovery": "songyuan-ota_full-OS4.0.0.10.XGNCNXM-user-17.0-8a10ab75d5.zip",
+          "fastboot": ""
+        },
+        {
+          "miui": "OS4.0.0.8.XGNCNXM",
+          "os": "OS4",
+          "bigver": "HyperOS 4",
+          "android": "17.0",
+          "release": "2026-09-17",
+          "aspatch": "2026-09-01",
+          "recovery": "songyuan-ota_full-OS4.0.0.8.XGNCNXM-user-17.0-9f77d48e81.zip",
+          "fastboot": ""
+        }
+      ]
+    },
+    {
       "id": "songyuan_demo",
       "brand": [
         "REDMI"
@@ -562,6 +624,55 @@
           "aspatch": "2026-08-01",
           "recovery": "songyuan_ru_global-ota_full-OS3.0.302.0.WGNRUXM-user-16.0-189aa67c63.zip",
           "fastboot": "songyuan_ru_global_images_OS3.0.302.0.WGNRUXM_20260731.0000.00_16.0_ru_421b1aaa89.tgz"
+        }
+      ]
+    },
+    {
+      "id": "songyuan_id_global",
+      "brand": [
+        "REDMI"
+      ],
+      "device": {
+        "zh": "REDMI K100 Pro Max",
+        "en": "REDMI K100 Pro Max"
+      },
+      "name": {
+        "zh": "印度尼西亚正式版",
+        "en": "Indonesia Stable"
+      },
+      "region": "id",
+      "carrier": [
+        ""
+      ],
+      "tags": {
+        "branch": "IDSO",
+        "tag": "IDXM",
+        "branchtag": "F",
+        "btag": "F"
+      },
+      "zone": "2",
+      "show": "1",
+      "ep": "0",
+      "roms": [
+        {
+          "miui": "OS3.0.306.0.WGNIDXM",
+          "os": "OS3",
+          "bigver": "HyperOS 3",
+          "android": "16.0",
+          "release": "2026-10-29",
+          "aspatch": "2026-10-01",
+          "recovery": "songyuan_id_global-ota_full-OS3.0.306.0.WGNIDXM-user-16.0-18e87f7dd3.zip",
+          "fastboot": "songyuan_id_global_images_OS3.0.306.0.WGNIDXM_20261019.0000.00_16.0_id_5f5aea503c.tgz"
+        },
+        {
+          "miui": "OS3.0.305.0.WGNIDXM",
+          "os": "OS3",
+          "bigver": "HyperOS 3",
+          "android": "16.0",
+          "release": "2026-09-21",
+          "aspatch": "2026-08-01",
+          "recovery": "songyuan_id_global-ota_full-OS3.0.305.0.WGNIDXM-user-16.0-038cfe064d.zip",
+          "fastboot": "songyuan_id_global_images_OS3.0.305.0.WGNIDXM_20260911.0000.00_16.0_id_7841a9627f.tgz"
         }
       ]
     },

@@ -160,6 +160,68 @@
       ]
     },
     {
+      "id": "athens",
+      "brand": [
+        "REDMI"
+      ],
+      "device": {
+        "zh": "REDMI K100 Pro",
+        "en": "REDMI K100 Pro"
+      },
+      "name": {
+        "zh": "中国大陆Beta",
+        "en": "China Beta"
+      },
+      "region": "cn",
+      "carrier": [
+        "",
+        "chinatelecom",
+        "chinamobile",
+        "chinaunicom"
+      ],
+      "tags": {
+        "branch": "CnOB",
+        "tag": "CNXM",
+        "branchtag": "F",
+        "btag": "F"
+      },
+      "zone": "1",
+      "show": "1",
+      "ep": "0",
+      "roms": [
+        {
+          "miui": "OS4.0.100.1.XPICNXM",
+          "os": "OS4",
+          "bigver": "HyperOS 4",
+          "android": "17.0",
+          "release": "2026-12-17",
+          "aspatch": "2026-12-01",
+          "recovery": "athens-ota_full-OS4.0.100.1.XPICNXM-user-17.0-f8bed82def.zip",
+          "fastboot": ""
+        },
+        {
+          "miui": "OS4.0.0.11.XPICNXM",
+          "os": "OS4",
+          "bigver": "HyperOS 4",
+          "android": "17.0",
+          "release": "2026-09-22",
+          "aspatch": "2026-09-01",
+          "recovery": "athens-ota_full-OS4.0.0.11.XPICNXM-user-17.0-d0464c143d.zip",
+          "fastboot": ""
+        },
+        {
+          "miui": "OS4.0.0.8.XPICNXM",
+          "os": "OS4",
+          "bigver": "HyperOS 4",
+          "android": "17.0",
+          "release": "2026-09-17",
+          "aspatch": "2026-09-01",
+          "recovery": "athens-ota_full-OS4.0.0.8.XPICNXM-user-17.0-c38a5ffcf3.zip",
+          "fastboot": ""
+        }
+      ]
+    },
+    {
       "id": "athens_demo",
       "brand": [
         "REDMI"
@@ -487,6 +549,45 @@
       ]
     },
     {
+      "id": "athens_id_global",
+      "brand": [
+        "REDMI"
+      ],
+      "device": {
+        "zh": "REDMI K100 Pro",
+        "en": "REDMI K100 Pro"
+      },
+      "name": {
+        "zh": "印度尼西亚正式版",
+        "en": "Indonesia Stable"
+      },
+      "region": "id",
+      "carrier": [
+        ""
+      ],
+      "tags": {
+        "branch": "IDSO",
+        "tag": "IDXM",
+        "branchtag": "F",
+        "btag": "F"
+      },
+      "zone": "2",
+      "show": "1",
+      "ep": "0",
+      "roms": [
+        {
+          "miui": "OS3.0.301.0.WPIIDXM",
+          "os": "OS3",
+          "bigver": "HyperOS 3",
+          "android": "16.0",
+          "release": "2026-09-01",
+          "aspatch": "2026-08-01",
+          "recovery": "athens_id_global-ota_full-OS3.0.301.0.WPIIDXM-user-16.0-2b1522ee18.zip",
+          "fastboot": "athens_id_global_images_OS3.0.301.0.WPIIDXM_20260801.0000.00_16.0_id_e2dddb6af9.tgz"
+        }
+      ]
+    },
+    {
       "id": "athens_tr_global",
       "brand": [
         "REDMI"
@@ -542,45 +643,6 @@
           "aspatch": "2026-08-01",
           "recovery": "athens_tr_global-ota_full-OS3.0.301.0.WPITRXM-user-16.0-c038de35f5.zip",
           "fastboot": "athens_tr_global_images_OS3.0.301.0.WPITRXM_20260806.0000.00_16.0_tr_207d0d6866.tgz"
-        }
-      ]
-    },
-    {
-      "id": "athens_id_global",
-      "brand": [
-        "REDMI"
-      ],
-      "device": {
-        "zh": "REDMI K100 Pro",
-        "en": "REDMI K100 Pro"
-      },
-      "name": {
-        "zh": "印度尼西亚 Demo",
-        "en": "Indonesia MiStore Demo"
-      },
-      "region": "id",
-      "carrier": [
-        ""
-      ],
-      "tags": {
-        "branch": "IDDM",
-        "tag": "IDDM",
-        "branchtag": "F",
-        "btag": "F"
-      },
-      "zone": "2",
-      "show": "0",
-      "ep": "0",
-      "roms": [
-        {
-          "miui": "OS3.0.301.0.WPIIDXM",
-          "os": "OS3",
-          "bigver": "HyperOS 3",
-          "android": "16.0",
-          "release": "2026-09-01",
-          "aspatch": "2026-08-01",
-          "recovery": "athens_id_global-ota_full-OS3.0.301.0.WPIIDXM-user-16.0-2b1522ee18.zip",
-          "fastboot": "athens_id_global_images_OS3.0.301.0.WPIIDXM_20260801.0000.00_16.0_id_e2dddb6af9.tgz"
         }
       ]
     }
