@@ -20,10 +20,10 @@ DEVICE_SPLITS = {
 unreleased = ['arctic', 'coral']
 currentStable = [
 		'agate', 'air', 'alioth', 'amethyst', 'annibale', 'ares', 'aristotle', 'athens', 'aurora', 'babylon', 'beryl',
-		'biloba', 'bixi', 'blue', 'breeze', 'brussels', 'byron', 'camellia', 'cas', 'cetus', 'chagall', 'charoite', 'chenfeng',
-		'chopin', 'cmi', 'corot', 'creek', 'cupid', 'dada', 'dagu', 'dali', 'dandelion_c3l2', 'darwin', 'dash', 'daumier',
-		'degas', 'dew', 'dijun', 'diting', 'dizi', 'duchamp', 'earth', 'elish', 'emerald', 'emerald_r', 'enuma', 'erhu',
-		'evergo', 'evergreen', 'fire', 'flame', 'flare', 'fleur', 'flourite', 'flute', 'fog', 'frost', 'fuxi', 'gale',
+		'biloba', 'bixi', 'blue', 'breeze', 'brussels', 'byron', 'camellia', 'canberra', 'cas', 'cetus', 'chagall', 'charoite',
+		'chenfeng', 'chopin', 'cmi', 'corot', 'creek', 'cupid', 'dada', 'dagu', 'dali', 'dandelion_c3l2', 'darwin', 'dash',
+		'daumier', 'degas', 'dew', 'dijun', 'diting', 'dizi', 'duchamp', 'earth', 'elish', 'emerald', 'emerald_r', 'enuma',
+		'erhu', 'evergo', 'evergreen', 'fire', 'flame', 'flare', 'fleur', 'flourite', 'flute', 'fog', 'frost', 'fuxi', 'gale',
 		'garnet', 'goku', 'gold', 'goya', 'guitar', 'haotian', 'haydn', 'hongkong', 'houji', 'ice', 'ingres', 'iolite',
 		'ishtar', 'jinghu', 'klee', 'klein', 'klimt', 'konghou', 'koto', 'kunzite', 'lake', 'lapis', 'leedsa', 'lhasa',
 		'light', 'lightcm', 'lilac', 'lisa', 'liuqin', 'luming', 'madrid', 'malachite', 'manet', 'marble', 'matisse', 'mayfly',
@@ -35,7 +35,7 @@ currentStable = [
 		'spinel', 'spring', 'star', 'steppe', 'sunstone', 'sweet', 'sweet_k6a', 'taiko', 'tanzanite', 'taoyao', 'tapas',
 		'thor', 'thyme', 'topaz', 'tornado', 'turner', 'uke', 'umi', 'unicorn', 'venice', 'venus', 'vermeer', 'veux', 'vida',
 		'vili', 'violin', 'viva', 'warhol', 'warm', 'warsaw', 'water', 'xaga', 'xuanyuan', 'xun', 'yili', 'yingtian', 'yudi',
-		'yuechu', 'yunluo', 'yupei', 'zephyr', 'zeus', 'zijin', 'zircon', 'ziyi', 'zizhan', 'zorn'
+		'yuechu', 'yunluo', 'yupei', 'zadar', 'zephyr', 'zeus', 'zijin', 'zircon', 'ziyi', 'zizhan', 'zorn'
 ]
 
 # order: 设备排序顺序
@@ -67,10 +67,10 @@ order = [
 fullDevices = [
 	'agate', 'air', 'alioth', 'amethyst', 'andromeda', 'angelica', 'angelicain', 'angelican', 'annibale', 'apollo', 'aqua',
 	'arctic', 'ares', 'aries', 'aristotle', 'armani', 'athens', 'atom', 'aurora', 'babylon', 'begonia', 'beryl',
-	'beryllium', 'biloba', 'bixi', 'blue', 'bomb', 'breeze', 'brussels', 'byron', 'cactus', 'camellia', 'cancro',
-	'cancro_lte_ct', 'cannon', 'cappu', 'capricorn', 'cas', 'cattail', 'cepheus', 'cereus', 'cetus', 'cezanne', 'chagall',
-	'charoite', 'chenfeng', 'chiron', 'chopin', 'citrus', 'clover', 'cmi', 'corot', 'courbet', 'creek', 'crux', 'cupid',
-	'curtana', 'curtana_in_rf', 'dada', 'dagu', 'daisy', 'dali', 'dandelion', 'dandelion_c3l2', 'darwin', 'dash',
+	'beryllium', 'biloba', 'bixi', 'blue', 'bomb', 'breeze', 'brussels', 'byron', 'cactus', 'camellia', 'canberra',
+	'cancro', 'cancro_lte_ct', 'cannon', 'cappu', 'capricorn', 'cas', 'cattail', 'cepheus', 'cereus', 'cetus', 'cezanne',
+	'chagall', 'charoite', 'chenfeng', 'chiron', 'chopin', 'citrus', 'clover', 'cmi', 'corot', 'courbet', 'creek', 'crux',
+	'cupid', 'curtana', 'curtana_in_rf', 'dada', 'dagu', 'daisy', 'dali', 'dandelion', 'dandelion_c3l2', 'darwin', 'dash',
 	'daumier', 'davinci', 'degas', 'dew', 'dijun', 'dior', 'dipper', 'diting', 'dizi', 'duchamp', 'earth', 'elish',
 	'emerald', 'emerald_r', 'enuma', 'equuleus', 'erhu', 'evergo', 'evergreen', 'excalibur', 'ferrari', 'fire', 'flame',
 	'flare', 'fleur', 'flourite', 'flute', 'fog', 'frost', 'fuxi', 'gale', 'garnet', 'gauguin', 'gemini', 'ginkgo', 'goku',
@@ -94,7 +94,7 @@ fullDevices = [
 	'veux', 'vida', 'vili', 'vince', 'violet', 'violin', 'virgo', 'virgo_lte_ct', 'viva', 'warhol', 'warm', 'warsaw',
 	'water', 'wayne', 'whyred', 'willow', 'wt86047', 'wt86047_pro', 'wt88047', 'wt88047_pro', 'wt93007', 'wt93807',
 	'wt96007', 'wt98007', 'xaga', 'xuanyuan', 'xun', 'yili', 'yingtian', 'ysl', 'yudi', 'yuechu', 'yunluo', 'yupei',
-	'zephyr', 'zeus', 'zijin', 'zircon', 'ziyi', 'zizhan', 'zorn'
+	'zadar', 'zephyr', 'zeus', 'zijin', 'zircon', 'ziyi', 'zizhan', 'zorn'
 ]
 
 # flags: 设备标志到设备代号的映射
@@ -617,6 +617,8 @@ flags = {
 	'CAMELLIA_EP_YX': 'camellia',
 	'CAMELLIA_IN_GLOBAL': 'camellia',
 	'CAMELLIA_PRE': 'camellia',
+	'CANBERRA': 'canberra',
+	'CANBERRA_DEMO': 'canberra',
 	'CANCRO': 'cancro',
 	'CANCRO_ALPHA': 'cancro',
 	'CANCRO_GLOBAL': 'cancro',
@@ -4956,6 +4958,8 @@ flags = {
 	'YUPEI_RU_GLOBAL': 'yupei',
 	'YUPEI_TR_GLOBAL': 'yupei',
 	'YUPEI_TW_GLOBAL': 'yupei',
+	'ZADAR': 'zadar',
+	'ZADAR_DEMO': 'zadar',
 	'ZEPHYR_DC_GLOBAL': 'zephyr',
 	'ZEPHYR_EEA_GLOBAL': 'zephyr',
 	'ZEPHYR_GLOBAL': 'zephyr',
@@ -5285,6 +5289,8 @@ flags = {
 	'camellian_th_as_global': 'camellia',
 	'camellian_tr_global': 'camellia',
 	'camellian_tw_global': 'camellia',
+	'canberra': 'canberra',
+	'canberra_demo': 'canberra',
 	'cancro': 'cancro',
 	'cancro_alpha': 'cancro',
 	'cancro_global': 'cancro',
@@ -7178,6 +7184,8 @@ flags = {
 	'yupei_ru_global': 'yupei',
 	'yupei_tr_global': 'yupei',
 	'yupei_tw_global': 'yupei',
+	'zadar': 'zadar',
+	'zadar_demo': 'zadar',
 	'zephyr_dc_global': 'zephyr',
 	'zephyr_eea_global': 'zephyr',
 	'zephyr_global': 'zephyr',
