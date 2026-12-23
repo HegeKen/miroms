@@ -73,6 +73,7 @@ the [hub.miuier.com](https://hub.miuier.com) website, the admin panel and variou
 │   ├── import_hub_sitelog.py         #   import hub's own (web / admin) changelog from git history
 │   ├── migrate_v1v2_assets.py        #   seed v1/v2 static files / device dirs / legacy devices
 │   ├── sync_devices.py               #   sync device list
+│   ├── create_split_device.py        #   add next-gen devices rows for split generations
 │   ├── fix_missing_tag_mappings.py   #   fix missing tag mappings
 │   ├── common.py                     #   backward-compat entry (re-exports the miroms package)
 │   ├── config.py                     #   DB connection config + deploy config (api + ids)
@@ -840,6 +841,7 @@ MySQL (InnoDB, utf8mb4); table structure and field meanings are in `db_structure
 | `enrich_xms.py` | Fill XMS app names / changelogs with the official translations from the `logs` table, unify app names per package, and move legacy package-less rows (keyed by module name) into `xms.changelog`: dry-run by default, `--apply` writes |
 | `migrate_v1v2_assets.py` | Seed the reference repositories' static endpoint files, device directories and "legacy devices that exist only in the reference repositories" into `api/v1` / `api/v2`; by default only missing files are added, `--force` overwrites static files (device files are never overwritten), and `--with-images` additionally copies the device images into `api/v2/assets/images` (skipped by default; the canonical location is `images/`) |
 | `sync_devices.py` | Syncs the device list from `devices` / `roms` into `miroms/data.py` (`fullDevices`, `currentStable`, `flags`) |
+| `create_split_device.py` | Adds next-generation `devices` rows for split generations: reads a `DEVICE_SPLITS` key (source device + since), clones the source device's launch-day rows, and replaces `launch_date` and device names; dry-run by default, `--apply` writes, `--name-zh` / `--name-en` / `--brands` set names and brands |
 | `fix_missing_tag_mappings.py` | Fixes missing device+tag mappings in `devices` (the V3 exporter matches branches by tag; missing ones lose ROMs); prints SQL to stdout or applies it directly with `--apply` |
 | `common.py` | Backward-compat entry re-exporting the full public API of the `miroms` package, keeping module-level constants like `fullDevices`, `currentStable`, `flags` |
 | `config.py` | DB connection config (host / port / user / password / database) + Cloudflare Pages deploy config (`api` base URL + `ids` list of site hooks; default: HUB / HyperOS.fans / MIUIer) + DeepSeek proofreading config (`deepseek_api_key` / `deepseek_model` / `deepseek_base_url` / `deepseek_reasoning_effort`; the key can also come from `DEEPSEEK_API_KEY`) + LM Studio local translation settings (`lmstudio_base_url` / `lmstudio_model` / `lmstudio_timeout`) |

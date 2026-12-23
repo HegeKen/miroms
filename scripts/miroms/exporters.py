@@ -1866,11 +1866,14 @@ def export_xms() -> Dict[str, Any]:
 				by_device.setdefault(push['device'], []).append(push)
 
 		# 分代续售：旧机型不会因新机型发布而停更，分代键下的推送同时挂到源代号下
+		# （源代号没有推送时不要写入空列表，否则后面取 device_pushes[0] 会越界）
 		for split_key, conf in DEVICE_SPLITS.items():
 				base_device = str(conf.get('device') or '')
-				if base_device:
-						by_device.setdefault(base_device, []).extend(
-								push for push in pushes if push['device'] == split_key)
+				if not base_device:
+						continue
+				extra_pushes = [push for push in pushes if push['device'] == split_key]
+				if extra_pushes:
+						by_device.setdefault(base_device, []).extend(extra_pushes)
 
 		def _push_key(push: Dict[str, Any]):
 				return (0 if push['isLatest'] else 1, _xms_date_key(push['pushDate']),

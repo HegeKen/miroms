@@ -70,6 +70,7 @@
 │   ├── import_hub_sitelog.py         #   按 git 记录导入 hub 自身（web / admin）的更新日志
 │   ├── migrate_v1v2_assets.py        #   补齐 v1/v2 的静态文件 / 机型目录 / 图片 / 遗留机型
 │   ├── sync_devices.py               #   同步设备列表
+│   ├── create_split_device.py        #   为分代续售机型补充新代 devices 行
 │   ├── fix_missing_tag_mappings.py   #   修复缺失 tag 映射
 │   ├── common.py                     #   向后兼容入口（重新导出 miroms 包）
 │   ├── config.py                     #   数据库连接配置 + 部署配置（api + ids）
@@ -810,6 +811,7 @@ APK 的签名下载地址带时效性（未签名直链 403），因此**不写�
 | `import_xms_from_device.py` | 从已连接的内测实机导入 XMS（SOTA）推送：adb（root）读取 updater 缓存的 `version_json.xml`，解析 `xms_new_version` / `xms_dto_new_version`（APK 元数据 + 模块日志），复用 `XmsStore.record` 写库，并用签名下载链接 `Last-Modified` 回填 `release_date`；支持 `--serial`、`--file` 离线导入、`--skip-release-dates` |
 | `migrate_v1v2_assets.py` | 把参考仓库里的静态接口文件、机型目录与「仅存于参考仓库的遗留机型」播种到 `api/v1` / `api/v2`；默认只补缺失，`--force` 可强制覆盖静态文件（设备文件始终不覆盖），`--with-images` 额外把机型图片复制到 `api/v2/assets/images`（默认不搬，规范位置是 `images/`） |
 | `sync_devices.py` | 从 `devices` / `roms` 表同步设备列表到 `miroms/data.py`（`fullDevices`、`currentStable`、`flags`） |
+| `create_split_device.py` | 分代续售机型补新代 `devices` 行：读取 `DEVICE_SPLITS` 的分代键（源代号 + since），克隆源机型首发日的机型行，替换 `launch_date` 与新机型名称后写入；默认预览，`--apply` 写库，`--name-zh` / `--name-en` / `--brands` 指定名称与品牌 |
 | `fix_missing_tag_mappings.py` | 修复 `devices` 表中缺失的 device+tag 映射（V3 导出器按 tag 匹配分支，缺失会导致 ROM 丢失），输出 SQL 到 stdout 或 `--apply` 直接执行 |
 | `common.py` | 向后兼容入口，重新导出 `miroms` 包全部公共 API，并保留 `fullDevices`、`currentStable`、`flags` 等模块级常量 |
 | `config.py` | 数据库连接配置（host / port / user / password / database）+ Cloudflare Pages 部署配置（`api` 基础地址 + `ids` 站点钩子列表，默认三个站点：HUB / HyperOS.fans / MIUIer）+ DeepSeek 校对配置（`deepseek_api_key` / `deepseek_model` / `deepseek_base_url` / `deepseek_reasoning_effort`；key 也可用环境变量 `DEEPSEEK_API_KEY` 提供）+ LM Studio 本地翻译配置（`lmstudio_base_url` / `lmstudio_model` / `lmstudio_timeout`） |

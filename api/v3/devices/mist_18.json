@@ -1,0 +1,119 @@
+{
+  "device": "mist_18",
+  "codename": "mist",
+  "name": {
+    "zh": "REDMI Note 18 5G",
+    "en": "REDMI Note 18 5G"
+  },
+  "code": "PU",
+  "brand": [
+    "REDMI"
+  ],
+  "series": [],
+  "android": [
+    "17.0"
+  ],
+  "supports": [
+    "OS4"
+  ],
+  "apis": [
+    "v2",
+    "v3"
+  ],
+  "branches": [
+    {
+      "id": "mist",
+      "brand": [
+        "REDMI"
+      ],
+      "device": {
+        "zh": "REDMI Note 18 5G",
+        "en": "REDMI Note 18 5G"
+      },
+      "name": {
+        "zh": "中国大陆正式版",
+        "en": "China Mainland Stable"
+      },
+      "region": "cn",
+      "carrier": [
+        "",
+        "chinatelecom",
+        "chinamobile",
+        "chinaunicom"
+      ],
+      "tags": {
+        "branch": "CnOO",
+        "tag": "CNXM",
+        "branchtag": "F",
+        "btag": "F"
+      },
+      "zone": "1",
+      "show": "1",
+      "ep": "0",
+      "roms": [
+        {
+          "miui": "OS4.0.8.0.XPUCNXM",
+          "os": "OS4",
+          "bigver": "HyperOS 4",
+          "android": "17.0",
+          "release": "2026-12-22",
+          "aspatch": "2026-11-01",
+          "recovery": "mist-ota_full-OS4.0.8.0.XPUCNXM-user-17.0-9b2ddbc55d.zip",
+          "fastboot": ""
+        },
+        {
+          "miui": "OS4.0.5.0.XPUCNXM",
+          "os": "OS4",
+          "bigver": "HyperOS 4",
+          "android": "17.0",
+          "release": "2026-12-22",
+          "aspatch": "2026-11-01",
+          "recovery": "mist-ota_full-OS4.0.5.0.XPUCNXM-user-17.0-fb2984b8be.zip",
+          "fastboot": ""
+        }
+      ]
+    },
+    {
+      "id": "mist_demo",
+      "brand": [
+        "REDMI"
+      ],
+      "device": {
+        "zh": "REDMI Note 18 5G",
+        "en": "REDMI Note 18 5G"
+      },
+      "name": {
+        "zh": "中国大陆演示机系统",
+        "en": "China Mainland MiStore Demo"
+      },
+      "region": "cn",
+      "carrier": [
+        "",
+        "chinatelecom",
+        "chinamobile",
+        "chinaunicom"
+      ],
+      "tags": {
+        "branch": "CnOD",
+        "tag": "CNDM",
+        "branchtag": "F",
+        "btag": "F"
+      },
+      "zone": "1",
+      "show": "0",
+      "ep": "0",
+      "roms": [
+        {
+          "miui": "OS4.0.1.0.XPUCNDM",
+          "os": "OS4",
+          "bigver": "HyperOS 4",
+          "android": "17.0",
+          "release": "2026-12-22",
+          "aspatch": "2026-11-01",
+          "recovery": "mist_demo-ota_full-OS4.0.1.0.XPUCNDM-user-17.0-15ea87d55f.zip",
+          "fastboot": ""
+        }
+      ]
+    }
+  ]
+}

@@ -12,6 +12,7 @@ DEVICE_NAME_ALIASES = {
 # 因此分代发布之后的版本会同时出现在两代机型里。
 DEVICE_SPLITS = {
     'warsaw_k100': {'device': 'warsaw', 'since': '2026-10-27'},
+		'mist_18': {'device': 'mist', 'since': '2026-12-22'},
 }
 
 # unreleased: 未发布的设备代号
