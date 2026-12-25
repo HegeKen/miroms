@@ -1,3 +1,4 @@
+import copy
 import json
 import requests
 from sys import platform
@@ -21,6 +22,58 @@ def beijing_now() -> datetime:
 		避免依赖运行机器的系统时区（服务器可能是 UTC）。
 		"""
 		return datetime.now(BEIJING_TZ)
+
+
+def _dig(data, keys):
+	cur = data
+	for key in keys:
+		if not isinstance(cur, dict) or key not in cur:
+			return None
+		cur = cur[key]
+	return cur
+
+
+def _assign(data, keys, value):
+	cur = data
+	for key in keys[:-1]:
+		cur = cur[key]
+	cur[keys[-1]] = value
+
+
+def write_json_stable(path, data, stamp_paths=(), indent=2) -> bool:
+	"""原子写入 JSON，内容（除生成时刻字段外）未变化时跳过写入、保留原时间戳。
+
+	stamp_paths 为「生成时刻」字段路径的元组集合，如 (('generatedAt',),) 或 (('recent', 'time'),)。
+	返回是否真正写入了文件。
+	"""
+	path = Path(path)
+	try:
+		with open(path, 'r', encoding='utf-8') as f:
+			existing = json.load(f)
+	except (OSError, json.JSONDecodeError):
+		existing = None
+
+	if existing is not None:
+		new_cmp = copy.deepcopy(data)
+		old_cmp = copy.deepcopy(existing)
+		for stamp_path in stamp_paths:
+			old_val = _dig(old_cmp, stamp_path)
+			if old_val is not None and _dig(new_cmp, stamp_path) is not None:
+				_assign(new_cmp, stamp_path, old_val)
+				_assign(old_cmp, stamp_path, old_val)
+		if new_cmp == old_cmp:
+			return False
+
+	path.parent.mkdir(parents=True, exist_ok=True)
+	temp_path = path.with_suffix('.tmp')
+	try:
+		with open(temp_path, 'w', encoding='utf-8') as f:
+			json.dump(data, f, ensure_ascii=False, indent=indent)
+		temp_path.replace(path)
+	except (OSError, IOError):
+		temp_path.unlink(missing_ok=True)
+		raise
+	return True
 
 
 # ==================== 1. 版本处理工具类 ====================

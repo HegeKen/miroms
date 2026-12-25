@@ -9,7 +9,7 @@ from miroms.database import DatabaseManager
 from miroms.constants import branches
 from miroms.data import unreleased, DEVICE_NAME_ALIASES, DEVICE_SPLITS
 from miroms.logs_store import LogStore
-from miroms.utils import FileUtils, beijing_now
+from miroms.utils import FileUtils, beijing_now, write_json_stable
 
 # 导出目录基准路径（使用绝对路径，避免 cwd 依赖）
 _EXPORT_BASE = Path(FileUtils.get_base_path()) / "data" / "api"
@@ -613,14 +613,10 @@ def export_dev() -> Dict[str, Any]:
 				"weeks": weeks,
 		}
 		index_path = base / 'index.json'
-		temp_path = index_path.with_suffix('.tmp')
 		try:
-				with open(temp_path, 'w', encoding='utf-8') as f:
-						json.dump(index, f, ensure_ascii=False, indent=2)
-				temp_path.replace(index_path)
+				write_json_stable(index_path, index, stamp_paths=(('generatedAt',),))
 		except (IOError, OSError) as e:
 				logger.error(f"开发版索引写入失败 {index_path}: {e}")
-				temp_path.unlink(missing_ok=True)
 				raise IOError(f"无法写入开发版索引 {index_path}: {e}")
 
 		logger.info(f"开发版导出完成: {saved} 个周次")
@@ -1760,15 +1756,11 @@ def export_xms() -> Dict[str, Any]:
 		apps_dir.mkdir(parents=True, exist_ok=True)
 		devices_dir.mkdir(parents=True, exist_ok=True)
 
-		def _write(path: Path, payload: Any) -> None:
-				temp_path = path.with_suffix('.tmp')
+		def _write(path: Path, payload: Any, stamp_paths=()) -> None:
 				try:
-						with open(temp_path, 'w', encoding='utf-8') as f:
-								json.dump(payload, f, ensure_ascii=False, indent=2)
-						temp_path.replace(path)
+						write_json_stable(path, payload, stamp_paths=stamp_paths)
 				except (IOError, OSError) as e:
 						logger.error(f"XMS 文件写入失败 {path}: {e}")
-						temp_path.unlink(missing_ok=True)
 						raise IOError(f"无法写入 XMS 文件 {path}: {e}") from e
 
 		name_map = _xms_device_names()
@@ -2170,7 +2162,7 @@ def export_xms() -> Dict[str, Any]:
 				'devices': index_devices,
 				'apps': index_apps,
 		}
-		_write(base / 'index.json', index)
+		_write(base / 'index.json', index, stamp_paths=(('generatedAt',),))
 		logger.info(f"XMS 导出完成：{len(pushes)} 次推送，{len(app_docs)} 个应用，"
 								f"{len(device_docs)} 台机型")
 		return index

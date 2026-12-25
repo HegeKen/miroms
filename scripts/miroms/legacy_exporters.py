@@ -35,7 +35,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from miroms.database import DatabaseManager
 from miroms.logs_store import LogStore
-from miroms.utils import FileUtils, beijing_now
+from miroms.utils import FileUtils, beijing_now, write_json_stable
 
 logger = logging.getLogger(__name__)
 
@@ -73,17 +73,16 @@ def _read_json(path: Path, default: Any = None) -> Any:
 		return default
 
 
-def _write_json(path: Path, data: Any, indent: int = 2) -> None:
-	"""原子写入 JSON（先写 .tmp 再 rename），避免导出中途失败留下半个文件。"""
-	path.parent.mkdir(parents=True, exist_ok=True)
-	temp_path = path.with_suffix('.tmp')
+def _write_json(path: Path, data: Any, indent: int = 2,
+				stamp_paths: Tuple[Tuple[str, ...], ...] = ()) -> None:
+	"""原子写入 JSON（先写 .tmp 再 rename），避免导出中途失败留下半个文件。
+
+	除 stamp_paths 指定的生成时刻字段外内容未变化时跳过写入，保留原时间戳。
+	"""
 	try:
-		with open(temp_path, 'w', encoding='utf-8') as f:
-			json.dump(data, f, ensure_ascii=False, indent=indent)
-		temp_path.replace(path)
+		write_json_stable(path, data, stamp_paths=stamp_paths, indent=indent)
 	except (IOError, OSError) as e:
 		logger.error(f"文件写入失败 {path}: {e}")
-		temp_path.unlink(missing_ok=True)
 		raise IOError(f"无法写入文件 {path}: {e}")
 
 
@@ -333,7 +332,7 @@ def export_v1_index() -> Optional[Dict[str, Any]]:
 		'date': beijing_now().strftime('%Y-%m-%d %H:%M:%S'),
 		'stable': latest['stable'],
 	}
-	_write_json(_EXPORT_BASE / 'v1' / 'index.json', payload)
+	_write_json(_EXPORT_BASE / 'v1' / 'index.json', payload, stamp_paths=(('date',),))
 	logger.info(f"v1 首页索引导出完成：{year} 第 {week} 周，{len(latest['stable'])} 台机型")
 	return payload
 
@@ -700,7 +699,7 @@ def export_v2_index() -> Optional[Dict[str, Any]]:
 			'roms': sorted_roms,
 		}
 	}
-	_write_json(_EXPORT_BASE / 'v2' / 'index.json', payload)
+	_write_json(_EXPORT_BASE / 'v2' / 'index.json', payload, stamp_paths=(('recent', 'time'),))
 	logger.info(f"v2 首页索引导出完成：近 {_RECENT_DAYS} 天 {len(sorted_roms)} 台机型")
 	return payload
 
@@ -765,7 +764,7 @@ def export_hub_sitelog() -> Optional[Dict[str, Any]]:
 		'generatedAt': beijing_now().strftime('%Y-%m-%d %H:%M:%S'),
 		'sites': sites,
 	}
-	_write_json(_EXPORT_BASE / 'v3' / 'sitelog.json', payload)
+	_write_json(_EXPORT_BASE / 'v3' / 'sitelog.json', payload, stamp_paths=(('generatedAt',),))
 	logger.info('hub 站点日志导出完成：' + '、'.join(f'{s} {v["latest"]}' for s, v in sites.items()))
 	return payload
 
@@ -816,7 +815,7 @@ def export_tools() -> Optional[Dict[str, Any]]:
 		'source': 'api/v1/tools.json',
 		'tools': tools,
 	}
-	_write_json(_EXPORT_BASE / 'v3' / 'tools.json', payload)
+	_write_json(_EXPORT_BASE / 'v3' / 'tools.json', payload, stamp_paths=(('generatedAt',),))
 	logger.info(f"工具下载导出完成：{len(tools)} 个工具，"
 				f"{sum(len(t['packages']) for t in tools)} 个版本")
 	return payload
