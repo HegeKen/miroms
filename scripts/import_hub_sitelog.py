@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""把 hub 自身（web / admin）的更新日志按 git 记录导入 sitelog 表。
+"""把 hub 自身（web / admin / android）的更新日志按 git 记录导入 sitelog 表。
 
-两个项目在 sitelog 表里各有独立的一条线：
+三个项目在 sitelog 表里各有独立的一条线：
 
-* ``hub.web``   —— ``app/web``   的提交（导出为 ``api/v3/sitelog.json`` 的 ``sites['hub.web']``）
-* ``hub.admin`` —— ``app/admin`` 的提交（admin 直连数据库读取）
+* ``hub.web``     —— ``app/web``     的提交（导出为 ``api/v3/sitelog.json`` 的 ``sites['hub.web']``）
+* ``hub.admin``   —— ``app/admin``   的提交（admin 直连数据库读取）
+* ``hub.android`` —— ``app/android`` 的提交（Android 客户端）
 
 仓库目前没有任何 git tag，因此版本号按**提交日期**分版：把每个项目在该路径下的提交
 按作者日期（``--date=short``）分组，日期升序依次编号 ``V0.1.0``、``V0.2.0``…；
@@ -17,7 +18,7 @@
 用法::
 
     python3 scripts/import_hub_sitelog.py --dry-run   # 只看会写入什么
-    python3 scripts/import_hub_sitelog.py             # 写入两个项目
+    python3 scripts/import_hub_sitelog.py             # 写入三个项目
     python3 scripts/import_hub_sitelog.py --site hub.web
 """
 
@@ -40,6 +41,7 @@ from miroms.utils import FileUtils  # noqa: E402
 SITES: Dict[str, str] = {
 	'hub.web': 'app/web',
 	'hub.admin': 'app/admin',
+	'hub.android': 'app/android',
 }
 
 # 提交标题里对本项目冗余的前缀：[web] / [admin][data] / [root] ...

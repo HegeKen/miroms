@@ -715,12 +715,12 @@ def export_v2_devices() -> Optional[Dict[str, Any]]:
 
 # ==================== hub 自身（api/v3） ====================
 
-# hub 自身的两个站点：web（本站）与 admin（管理后台），各自一条独立的更新日志
-HUB_SITES: Tuple[str, ...] = ('hub.web', 'hub.admin')
+# hub 自身的三个站点：web（本站）、admin（管理后台）与 android（Android 客户端），各自一条独立的更新日志
+HUB_SITES: Tuple[str, ...] = ('hub.web', 'hub.admin', 'hub.android')
 
 
 def export_hub_sitelog() -> Optional[Dict[str, Any]]:
-	"""导出 api/v3/sitelog.json：hub 自身 web / admin 的站点日志。
+	"""导出 api/v3/sitelog.json：hub 自身 web / admin / android 的站点日志。
 
 	条目来自 ``sitelog`` 表（由 ``scripts/import_hub_sitelog.py`` 按 git 记录导入）：
 
@@ -728,7 +728,8 @@ def export_hub_sitelog() -> Optional[Dict[str, Any]]:
 
 	每条形如 ``{"ver": "V0.17.0", "date": "2026-10-16", "log": [{"zh": ..., "en": ...}]}``，
 	按 ``sort_order`` 升序（最新一版在前）。web 只读 ``sites['hub.web']``，
-	admin 直连数据库读 ``site='hub.admin'``，两边共用同一份条目格式。
+	admin 直连数据库读 ``site='hub.admin'``，android 读 ``sites['hub.android']``，
+	三边共用同一份条目格式。
 	"""
 	sites: Dict[str, Any] = {}
 	for site in HUB_SITES:

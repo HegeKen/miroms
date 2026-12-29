@@ -39,7 +39,7 @@
 │   ├── v3/index.json                 # V3：设备索引（设备列表 + 统计）
 │   ├── v3/series.json                # V3：机型系列数据（series 表导出）
 │   ├── v3/stats.json                 # V3：近期更新统计
-│   ├── v3/sitelog.json               # V3：hub 自身站点日志（hub.web / hub.admin）
+│   ├── v3/sitelog.json               # V3：hub 自身站点日志（hub.web / hub.admin / hub.android）
 │   └── v3/tools.json                 # V3：刷机工具下载（由 v1/tools.json 转换）
 ├── db_structure/                     # MySQL 表结构
 │   ├── devices.sql                   #   设备表
@@ -48,7 +48,7 @@
 │   ├── dev.sql                       #   开发版（周更）表
 │   ├── branches.sql                  #   分支表
 │   ├── series.sql                    #   机型系列表
-│   ├── sitelog.sql                   #   站点日志表（site 列区分 nuxtmr / hyperos.fans / hub.web / hub.admin）
+│   ├── sitelog.sql                   #   站点日志表（site 列区分 nuxtmr / hyperos.fans / hub.web / hub.admin / hub.android）
 │   ├── xms.sql                       #   XMS（SOTA 系统应用更新）推送表
 │   ├── xms_app.sql                   #   XMS 应用明细表（包名 / 版本号 / 中英更新日志）
 │   └── migrations/                   #   schema 迁移 SQL
@@ -67,7 +67,7 @@
 │   ├── rebuild_roms_logs.py          #   按备份库重建 roms.logs（修复悬空引用）
 │   ├── import_dev_week.py            #   导入开发版周更数据（dev 表 + roms.dev_week）
 │   ├── import_sitelog.py             #   导入两个站点的站点日志到 sitelog 表
-│   ├── import_hub_sitelog.py         #   按 git 记录导入 hub 自身（web / admin）的更新日志
+│   ├── import_hub_sitelog.py         #   按 git 记录导入 hub 自身（web / admin / android）的更新日志
 │   ├── migrate_v1v2_assets.py        #   补齐 v1/v2 的静态文件 / 机型目录 / 图片 / 遗留机型
 │   ├── sync_devices.py               #   同步设备列表
 │   ├── create_split_device.py        #   为分代续售机型补充新代 devices 行
@@ -268,7 +268,7 @@ HyperOS.fans 的 `public/data`），除设备文件外还有一批站点级接�
 | `api/v3/index.json` | 设备索引：每台设备的名称、品牌、系列（`series`）、代码、Android 版本、支持的系统版本、支持区域（`regions`，可见分支的区域去重）、支持运营商（`carriers`，可见分支的运营商去重，排除空值）、区域与运营商的对应关系（`regionCarriers`，形如 `{"cn": ["chinatelecom", ...]}`）、分支数（`branchCount`）与 ROM 数（`romCount`） |
 | `api/v3/series.json` | 机型系列：系列列表（品牌、中英文名、`device_ids` 设备归属）与设备排序（`order`） |
 | `api/v3/stats.json` | 近期统计：`generatedAt` 生成时间、`recentDays` 统计天数、`recentRoms` 近期新增 ROM 数、`recent` 近期 ROM 明细列表 |
-| `api/v3/sitelog.json` | hub 自身的站点日志：`{"generatedAt", "sites": {"hub.web": {site, latest, count, logs}, "hub.admin": {...}}}`，每条形如 `{ver, date, log: [{zh, en}]}`（按版本倒序，最新在前）。条目由 `scripts/import_hub_sitelog.py` 按 git 记录导入 `sitelog` 表后导出；官网前端读 `sites['hub.web']`，管理后台直连数据库读 `site='hub.admin'` |
+| `api/v3/sitelog.json` | hub 自身的站点日志：`{"generatedAt", "sites": {"hub.web": {site, latest, count, logs}, "hub.admin": {...}, "hub.android": {...}}}`，每条形如 `{ver, date, log: [{zh, en}]}`（按版本倒序，最新在前）。条目由 `scripts/import_hub_sitelog.py` 按 git 记录导入 `sitelog` 表后导出；官网前端读 `sites['hub.web']`，管理后台直连数据库读 `site='hub.admin'`，Android 客户端读 `sites['hub.android']` |
 | `api/v3/tools.json` | 刷机工具下载（供官网「工具下载」页）：`{"generatedAt", "source", "tools": [{tool, name: {zh, en}, packages: [{version, date, filename, url, attentions: [{zh, en}], logs: [{zh, en}]}]}]}`；人工维护的 `api/v1/tools.json` 是唯一手写源，导出时把 `zh-cn` / `en-us` 转成 `zh` / `en`、`FileName` 转成 `filename` |
 
 ### 多语言更新日志
@@ -669,7 +669,7 @@ python3 scripts/import_dev_week.py --backfill-roms     # 仅按发布日期回�
 * NuxtMR：`{"log": [{sudate, ver, zh-cn, en-us, log: [{zh-cn, en-us}]}]}`
 * HyperOS.fans：`{"icons": [...], "logs": [{siteVer, icon, date, log: [{zh, en}]}]}`
 
-hub 自身（官网前端 `hub.web`、管理后台 `hub.admin`）的更新日志则直接按 git 记录推导，
+hub 自身（官网前端 `hub.web`、管理后台 `hub.admin`、Android 客户端 `hub.android`）的更新日志则直接按 git 记录推导，
 仓库没有 git tag，因此**按提交日期分版**：每个项目在该路径下的提交按作者日期分组，
 日期升序依次编号 `V0.1.0`、`V0.2.0`…，最新一版即当前版本（git 历史只在末尾追加，既有版本号稳定）。
 提交标题会去掉对项目冗余的 `[web]` / `[admin]` / `[root]` / `[data]` 前缀与 `feat(web):` 这类作用域。
@@ -681,8 +681,8 @@ python3 scripts/import_sitelog.py --all                  # 参考站点（nuxtmr
 python3 scripts/import_sitelog.py --source nuxtmr        # 只导入 NuxtMR
 python3 scripts/import_sitelog.py --dry-run              # 只统计不写库
 
-python3 scripts/import_hub_sitelog.py --dry-run          # hub 自身：预览两个项目的版本划分
-python3 scripts/import_hub_sitelog.py                    # hub 自身：hub.web 17 版 + hub.admin 13 版
+python3 scripts/import_hub_sitelog.py --dry-run          # hub 自身：预览三个项目的版本划分
+python3 scripts/import_hub_sitelog.py                    # hub 自身：hub.web / hub.admin / hub.android 分别导入
 python3 scripts/import_hub_sitelog.py --drop-types chore,build,docs   # 只保留 feat/fix 等面向用户的提交
 ```
 
@@ -691,7 +691,7 @@ python3 scripts/import_hub_sitelog.py --drop-types chore,build,docs   # 只保�
 * 站内版本号允许重复（NuxtMR 有两条 `V0.5.5-SNAPSHOT`、两条 `V0.3.8-SNAPSHOT`），唯一键带上 `log_date`。
 * git 推导的条目只在标题本身不含中日韩字符时填 `en`，其余留空——前端在译文缺失时回退中文。
 * 落库统一走 `miroms/sitelog_store.py`（按唯一键原地 UPDATE，不烧自增 id）。
-* 导出：`export_sitelog('nuxtmr')` → `api/v1/sitelog.json`，`export_sitelog('hyperos.fans')` → `api/v2/sitelog.json`（导入 + 导出与源文件逐字段一致，已核对）；`export_hub_sitelog()` → `api/v3/sitelog.json`（hub.web / hub.admin 两条线）。
+* 导出：`export_sitelog('nuxtmr')` → `api/v1/sitelog.json`，`export_sitelog('hyperos.fans')` → `api/v2/sitelog.json`（导入 + 导出与源文件逐字段一致，已核对）；`export_hub_sitelog()` → `api/v3/sitelog.json`（hub.web / hub.admin / hub.android 三条线）。
 
 #### XMS（SOTA 系统应用更新）
 
@@ -779,7 +779,7 @@ APK 的签名下载地址带时效性（未签名直链 403），因此**不写�
 - **`dev.sql`** — 开发版（周更）表：`week` + `region`（cn / global）唯一，含大版本、版本号、中英标题、公告正文（`description`）、升级说明（`attention`）、停版机型（`suspended`）、日志 ID 结构（`logs`）与数据来源（`source`）；机型 / ROM 清单由 `roms.dev_week` + `zone` 现算，不另存 JSON
 - **`branches.sql`** — 分支表：分支类型、中英文名称、标签（`tag`）、代码后缀（`code`）、版本代码（`vercode`）、运营商、区域、分区（`zone`）、可见性（`visibility`）、是否政企版（`ep`）
 - **`series.sql`** — 机型系列表：品牌（`brand`：xiaomi / redmi / poco）、中英文名称（`name_zh` / `name_en`）、设备归属（`device_ids`，JSON 数组）、排序（`sort_order`）
-- **`sitelog.sql`** — 站点日志表：`site` 区分站点（`nuxtmr` → `api/v1/sitelog.json`、`hyperos.fans` → `api/v2/sitelog.json`、`hub.web` / `hub.admin` → `api/v3/sitelog.json`），`kind` 区分行类型（`entry` 日志条目 / `meta` 站点级元信息如 `icons` 调色板），含版本号（`ver`）、图标（`icon`）、日期（`log_date`）、新增机型摘要（`devices_zh` / `devices_en`）与日志正文（`logs`，`[{"zh","en"},...]`）
+- **`sitelog.sql`** — 站点日志表：`site` 区分站点（`nuxtmr` → `api/v1/sitelog.json`、`hyperos.fans` → `api/v2/sitelog.json`、`hub.web` / `hub.admin` / `hub.android` → `api/v3/sitelog.json`），`kind` 区分行类型（`entry` 日志条目 / `meta` 站点级元信息如 `icons` 调色板），含版本号（`ver`）、图标（`icon`）、日期（`log_date`）、新增机型摘要（`devices_zh` / `devices_en`）与日志正文（`logs`，`[{"zh","en"},...]`）
 - **`xms.sql`** — XMS（SOTA 系统应用更新）推送表：分支代码（`code`）、设备代号（`device`）、区域 / 分区、XMS 版本号（`version`，如 `C11`）、对应系统版本（`rom_version` / `rom_id`）、包数量（`pkg_cnt`）、优先级（`prio`）、注意事项（`notice`）、没有包名的日志模块（`changelog`，`[{name, logs}]`）、是否为最新（`is_latest`）、推送日期（`push_date`，该版本应用包 `Last-Modified` 的众数）、更新时间戳（`update_date`）；唯一键（`code`, `version`, `rom_version`）
 - **`xms_app.sql`** — XMS 应用明细表：所属推送（`xms_id`）、包名（`pkg`）、应用 / 模块名（`name` / `name_en` / `names` 多语言 JSON）、应用版本号（`pkg_ver`）、安装包信息（`apk_name` / `file_name` / `size` / `md5` / `sha256`）、更新日志（`logs`，`[{"zh","en","ja",...}]`，按包名 + 条目序号对齐）；唯一键（`xms_id`, `pkg`）
 
@@ -806,7 +806,7 @@ APK 的签名下载地址带时效性（未签名直链 403），因此**不写�
 | `rebuild_roms_logs.py` | 以迁移前的备份库为权威来源重建 `roms.logs`（修复人工改动 `logs` 表造成的悬空引用），并复核「无悬空引用」 |
 | `import_dev_week.py` | 导入开发版（周更）数据到 `dev` 表并回填 `roms.dev_week`；支持 `--source hyperos\|nuxtmr\|miuiroms`、`--all`、`--weeks 619-652`、`--region global`、`--dry-run`、`--backfill-roms` |
 | `import_sitelog.py` | 把 NuxtMR / HyperOS.fans 两个站点的站点日志（`sitelog.json`）导入 `sitelog` 表，`--source nuxtmr\|hyperos`、`--all`、`--root`、`--dry-run`；按唯一键原地更新，幂等且不烧自增 id |
-| `import_hub_sitelog.py` | 按 git 记录推导 hub 自身（`hub.web` = `app/web`、`hub.admin` = `app/admin`）的更新日志并写入 `sitelog` 表：按提交日期分版编号 `V0.1.0`…，`--site`、`--drop-types chore,build,docs`、`--dry-run` |
+| `import_hub_sitelog.py` | 按 git 记录推导 hub 自身（`hub.web` = `app/web`、`hub.admin` = `app/admin`、`hub.android` = `app/android`）的更新日志并写入 `sitelog` 表：按提交日期分版编号 `V0.1.0`…，`--site`、`--drop-types chore,build,docs`、`--dry-run` |
 | `enrich_xms.py` | 用 `logs` 表补全 XMS 的应用名 / 日志多语言译文，按包名统一应用名，并把旧版按模块名重复录入的无包名行搬到 `xms.changelog`：默认只统计，`--apply` 写库；适合回填历史数据或译文补齐后重刷 |
 | `import_xms_from_device.py` | 从已连接的内测实机导入 XMS（SOTA）推送：adb（root）读取 updater 缓存的 `version_json.xml`，解析 `xms_new_version` / `xms_dto_new_version`（APK 元数据 + 模块日志），复用 `XmsStore.record` 写库，并用签名下载链接 `Last-Modified` 回填 `release_date`；支持 `--serial`、`--file` 离线导入、`--skip-release-dates` |
 | `migrate_v1v2_assets.py` | 把参考仓库里的静态接口文件、机型目录与「仅存于参考仓库的遗留机型」播种到 `api/v1` / `api/v2`；默认只补缺失，`--force` 可强制覆盖静态文件（设备文件始终不覆盖），`--with-images` 额外把机型图片复制到 `api/v2/assets/images`（默认不搬，规范位置是 `images/`） |

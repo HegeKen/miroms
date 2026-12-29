@@ -41,7 +41,7 @@ the [hub.miuier.com](https://hub.miuier.com) website, the admin panel and variou
 │   ├── v3/index.json                 # V3: device index (device list + stats)
 │   ├── v3/series.json                # V3: series data (exported from the series table)
 │   ├── v3/stats.json                 # V3: recent-update stats
-│   ├── v3/sitelog.json               # V3: hub's own site log (hub.web / hub.admin)
+│   ├── v3/sitelog.json               # V3: hub's own site log (hub.web / hub.admin / hub.android)
 │   └── v3/tools.json                 # V3: flashing-tool downloads (converted from v1/tools.json)
 ├── db_structure/                     # MySQL table schemas
 │   ├── devices.sql                   #   devices table
@@ -50,7 +50,7 @@ the [hub.miuier.com](https://hub.miuier.com) website, the admin panel and variou
 │   ├── dev.sql                       #   developer (weekly) table
 │   ├── branches.sql                  #   branches table
 │   ├── series.sql                    #   series table
-│   ├── sitelog.sql                   #   site log table (site column: nuxtmr / hyperos.fans / hub.web / hub.admin)
+│   ├── sitelog.sql                   #   site log table (site column: nuxtmr / hyperos.fans / hub.web / hub.admin / hub.android)
 │   ├── xms.sql                       #   XMS (SOTA system-app update) push table
 │   ├── xms_app.sql                   #   XMS app details (package / version / zh+en changelog)
 │   └── migrations/                   #   schema migration SQL
@@ -70,7 +70,7 @@ the [hub.miuier.com](https://hub.miuier.com) website, the admin panel and variou
 │   ├── rebuild_roms_logs.py          #   rebuild roms.logs from the backup DB (fix dangling references)
 │   ├── import_dev_week.py            #   import dev (weekly) data into dev table
 │   ├── import_sitelog.py             #   import both sites' site logs into the sitelog table
-│   ├── import_hub_sitelog.py         #   import hub's own (web / admin) changelog from git history
+│   ├── import_hub_sitelog.py         #   import hub's own (web / admin / android) changelog from git history
 │   ├── migrate_v1v2_assets.py        #   seed v1/v2 static files / device dirs / legacy devices
 │   ├── sync_devices.py               #   sync device list
 │   ├── create_split_device.py        #   add next-gen devices rows for split generations
@@ -270,7 +270,7 @@ Covers both MIUI and HyperOS; adds a nested `tags` field and separate changelog 
 | `api/v3/index.json` | Device index: name, brand, series (`series`), code, Android versions, supported systems, regions (`regions`), carriers (`carriers`), region-to-carrier mapping (`regionCarriers`, e.g. `{"cn": ["chinatelecom", ...]}`), branch count (`branchCount`) and ROM count (`romCount`) per device |
 | `api/v3/series.json` | Series: series list (brand, zh/en names, `device_ids` membership) plus device ordering (`order`) |
 | `api/v3/stats.json` | Recent stats: `generatedAt` generation time, `recentDays` window, `recentRoms` recent additions count, `recent` recent ROM detail list |
-| `api/v3/sitelog.json` | hub's own site log: `{"generatedAt", "sites": {"hub.web": {site, latest, count, logs}, "hub.admin": {...}}}`, each entry shaped `{ver, date, log: [{zh, en}]}` (newest version first). Entries are imported into the `sitelog` table from git history by `scripts/import_hub_sitelog.py` and then exported; the website frontend reads `sites['hub.web']` while the admin panel connects straight to the database and reads `site='hub.admin'` |
+| `api/v3/sitelog.json` | hub's own site log: `{"generatedAt", "sites": {"hub.web": {site, latest, count, logs}, "hub.admin": {...}, "hub.android": {...}}}`, each entry shaped `{ver, date, log: [{zh, en}]}` (newest version first). Entries are imported into the `sitelog` table from git history by `scripts/import_hub_sitelog.py` and then exported; the website frontend reads `sites['hub.web']`, the admin panel connects straight to the database and reads `site='hub.admin'`, and the Android client reads `sites['hub.android']` |
 | `api/v3/tools.json` | Flashing-tool downloads (for the website's "tool downloads" page): `{"generatedAt", "source", "tools": [{tool, name: {zh, en}, packages: [{version, date, filename, url, attentions: [{zh, en}], logs: [{zh, en}]}]}]}`; the hand-maintained `api/v1/tools.json` is the only hand-written source, and the export converts `zh-cn` / `en-us` into `zh` / `en` and `FileName` into `filename` |
 
 ### Multilingual changelogs
@@ -664,7 +664,7 @@ The site logs of the two reference sites used to be hand-written in their own re
 * NuxtMR: `{"log": [{sudate, ver, zh-cn, en-us, log: [{zh-cn, en-us}]}]}`
 * HyperOS.fans: `{"icons": [...], "logs": [{siteVer, icon, date, log: [{zh, en}]}]}`
 
-hub's own changelogs (the website frontend `hub.web` and the admin panel `hub.admin`) are instead derived straight
+hub's own changelogs (the website frontend `hub.web`, the admin panel `hub.admin` and the Android client `hub.android`) are instead derived straight
 from git history: the repository has no git tags, so **versions are grouped by commit date** — the commits of each
 project under its path are grouped by author date and numbered ascending `V0.1.0`, `V0.2.0`…, the newest one being the
 current version (git history only appends at the end, so existing version numbers stay stable). Commit titles have the
@@ -679,8 +679,8 @@ python3 scripts/import_sitelog.py --all                  # reference sites (nuxt
 python3 scripts/import_sitelog.py --source nuxtmr        # NuxtMR only
 python3 scripts/import_sitelog.py --dry-run              # stats only, no writes
 
-python3 scripts/import_hub_sitelog.py --dry-run          # hub itself: preview the version split of both projects
-python3 scripts/import_hub_sitelog.py                    # hub itself: hub.web 17 versions + hub.admin 13 versions
+python3 scripts/import_hub_sitelog.py --dry-run          # hub itself: preview the version split of all three projects
+python3 scripts/import_hub_sitelog.py                    # hub itself: import hub.web / hub.admin / hub.android separately
 python3 scripts/import_hub_sitelog.py --drop-types chore,build,docs   # keep only user-facing commits such as feat/fix
 ```
 
@@ -689,7 +689,7 @@ python3 scripts/import_hub_sitelog.py --drop-types chore,build,docs   # keep onl
 * Site version numbers may repeat (NuxtMR has two `V0.5.5-SNAPSHOT` and two `V0.3.8-SNAPSHOT` rows), so the unique key includes `log_date`.
 * Git-derived entries only fill `en` when the title itself contains no CJK characters and leave it empty otherwise — the frontend falls back to Chinese when a translation is missing.
 * All writes go through `miroms/sitelog_store.py` (an in-place UPDATE by unique key, so no AUTO_INCREMENT ids are burned).
-* On export each site is restored to its original shape: `export_sitelog('nuxtmr')` → `api/v1/sitelog.json`, `export_sitelog('hyperos.fans')` → `api/v2/sitelog.json`; importing and re-exporting round-trips the source files field for field (verified); `export_hub_sitelog()` → `api/v3/sitelog.json` (the hub.web / hub.admin lines).
+* On export each site is restored to its original shape: `export_sitelog('nuxtmr')` → `api/v1/sitelog.json`, `export_sitelog('hyperos.fans')` → `api/v2/sitelog.json`; importing and re-exporting round-trips the source files field for field (verified); `export_hub_sitelog()` → `api/v3/sitelog.json` (the hub.web / hub.admin / hub.android lines).
 
 #### XMS (SOTA system-app updates)
 
@@ -802,7 +802,7 @@ MySQL (InnoDB, utf8mb4); table structure and field meanings are in `db_structure
 - **`series.sql`** — series: brand (`brand`: xiaomi / redmi / poco), zh/en names (`name_zh` / `name_en`), device
   membership (`device_ids`, JSON array), ordering (`sort_order`)
 - **`sitelog.sql`** — site log: `site` identifies the site (`nuxtmr` → `api/v1/sitelog.json`, `hyperos.fans` →
-  `api/v2/sitelog.json`, `hub.web` / `hub.admin` → `api/v3/sitelog.json`) and `kind` the row type (`entry` log entry /
+  `api/v2/sitelog.json`, `hub.web` / `hub.admin` / `hub.android` → `api/v3/sitelog.json`) and `kind` the row type (`entry` log entry /
   `meta` site-level metadata such as the `icons` palette), holding the version (`ver`), icon (`icon`), date
   (`log_date`), new-device summary (`devices_zh` / `devices_en`) and log body (`logs`, `[{"zh","en"},...]`)
 - **`xms.sql`** — XMS (SOTA system-app update) pushes: branch code (`code`), device codename (`device`), region / zone,
@@ -837,7 +837,7 @@ MySQL (InnoDB, utf8mb4); table structure and field meanings are in `db_structure
 | `proofread_logs.py` | Multilingual proofreading: `check --ids` audits specific logs.id (content untouched; marks proofed when ok); `scan` finds module-name conflicts by rules; `review` asks DeepSeek which Chinese module each row really maps to (only names present in that ROM, or null = extra module); `apply` renames or clears extra-module Chinese and updates mask bits, confidence-gated; `batch-review` audits all multilingual rows in batches (estimate only unless `--run`; ok rows are marked proofed); no content changes except the proofed flag |
 | `import_dev_week.py` | Import developer (weekly) data into `dev` and backfill `roms.dev_week` (`--source hyperos\|nuxtmr\|miuiroms`, `--all`, `--weeks`, `--region`, `--dry-run`, `--backfill-roms`) |
 | `import_sitelog.py` | Import the NuxtMR / HyperOS.fans site logs (`sitelog.json`) into the `sitelog` table (`--source nuxtmr\|hyperos`, `--all`, `--root`, `--dry-run`); it updates in place by unique key, so it is idempotent and burns no AUTO_INCREMENT ids |
-| `import_hub_sitelog.py` | Derive hub's own changelogs (`hub.web` = `app/web`, `hub.admin` = `app/admin`) from git history and write them into the `sitelog` table: versions are numbered `V0.1.0`… by commit date; `--site`, `--drop-types chore,build,docs`, `--dry-run` |
+| `import_hub_sitelog.py` | Derive hub's own changelogs (`hub.web` = `app/web`, `hub.admin` = `app/admin`, `hub.android` = `app/android`) from git history and write them into the `sitelog` table: versions are numbered `V0.1.0`… by commit date; `--site`, `--drop-types chore,build,docs`, `--dry-run` |
 | `enrich_xms.py` | Fill XMS app names / changelogs with the official translations from the `logs` table, unify app names per package, and move legacy package-less rows (keyed by module name) into `xms.changelog`: dry-run by default, `--apply` writes |
 | `migrate_v1v2_assets.py` | Seed the reference repositories' static endpoint files, device directories and "legacy devices that exist only in the reference repositories" into `api/v1` / `api/v2`; by default only missing files are added, `--force` overwrites static files (device files are never overwritten), and `--with-images` additionally copies the device images into `api/v2/assets/images` (skipped by default; the canonical location is `images/`) |
 | `sync_devices.py` | Syncs the device list from `devices` / `roms` into `miroms/data.py` (`fullDevices`, `currentStable`, `flags`) |

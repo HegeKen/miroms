@@ -1,7 +1,7 @@
 DROP TABLE IF EXISTS `sitelog`;
 CREATE TABLE `sitelog` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '自增主键',
-  `site` varchar(32) COLLATE utf8mb4_bin NOT NULL COMMENT '站点标识：nuxtmr（MIUI 站，导出到 api/v1）/ hyperos.fans（HyperOS 站，导出到 api/v2）/ hub.web、hub.admin（hub 官网前端与管理后台，导出到 api/v3）',
+  `site` varchar(32) COLLATE utf8mb4_bin NOT NULL COMMENT '站点标识：nuxtmr（MIUI 站，导出到 api/v1）/ hyperos.fans（HyperOS 站，导出到 api/v2）/ hub.web、hub.admin、hub.android（hub 官网前端、管理后台与 Android 客户端，导出到 api/v3）',
   `kind` varchar(16) COLLATE utf8mb4_bin NOT NULL DEFAULT 'entry' COMMENT '行类型：entry=一条站点日志 / meta=站点级元信息（图标调色板等）',
   `ver` varchar(64) COLLATE utf8mb4_bin NOT NULL DEFAULT '' COMMENT '站点版本号：如 V1.5.0 / V0.9.6（meta 行为空串）',
   `icon` varchar(64) COLLATE utf8mb4_bin DEFAULT NULL COMMENT '时间线图标（mdi-*），仅 hyperos.fans 使用',
@@ -24,6 +24,7 @@ CREATE TABLE `sitelog` (
 -- 现统一存本表，用 `site` 区分站点，导出时各自还原为原来的结构（见 scripts/miroms/exporters.py 的 export_sitelog）：
 --   site='nuxtmr'       -> api/v1/sitelog.json
 --   site='hyperos.fans' -> api/v2/sitelog.json（meta 行提供顶层 icons 调色板）
+--   site='hub.web' / 'hub.admin' / 'hub.android' -> api/v3/sitelog.json 的 sites 对应键
 --
 -- 站内版本号允许重复（nuxtmr 有两条 V0.5.5-SNAPSHOT、两条 V0.3.8-SNAPSHOT），
 -- 因此唯一键带上 log_date。
