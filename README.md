@@ -896,6 +896,31 @@ Cloudflare Pages（deploy hook）自动部署
 | `carrier` | 运营商列表（JSON 数组），如 `["", "chinatelecom", "chinamobile", "chinaunicom"]` |
 | `region` | 区域代号：`cn`（中国大陆）/ `global`（全球）/ `in`（印度）/ `eea`（欧洲）/ `tw`（中国台湾）/ `hk`（中国香港）/ `id`（印尼）/ `ru`（俄罗斯）/ `mx`（墨西哥）/ `tr`（土耳其）/ `lm`（拉美）/ `jp`（日本）/ `th`（泰国）/ `my`（马来西亚）/ `sg`（新加坡）/ `cl`（智利）/ `za`（南非）/ `gt`（危地马拉）等 |
 
+### 政企版（EP）分支归属备注（推测）
+
+以下归属根据预览包内定制 APK、开机动画、默认配置、域名/证书与许可证号比对得出，**非官方确认**；对应 `branches.name_zh` / `branches.name_en` 展示名已同步追加简短企业备注（`EPCMC`、`EPLTE` 当前 `branches` 表无独立记录，仅在本表记录）。
+
+| EP 标签 | 推断企业 / 项目 | 置信度 | 主要依据 |
+| --- | --- | --- | --- |
+| `EPCQR` | 重庆农村商业银行 | 高 | 开机动画显示“重庆农村商业银行 CHONGQING RURAL COMMERCIAL BANK”；VersionControl 含 `Chongqing_AC_bank_formal_fix_1.2.5.8` |
+| `EPYKE` | 重庆农村商业银行（云客工作手机方案） | 高 | 许可证与 `EPCQR` 相同；VersionControl 含 `wmp.cqrcb.com`、`test.cqrcb.com`；云客组件证书主体为 `BeiJingLianYun` |
+| `EPYYE` | 重庆农村商业银行相关（旧版/测试线，待确认） | 中高 | VersionControl 硬编码 `test.cqrcb.com`、`ykphone.yunkecn.com`；许可证与 `EPCQR` 不同 |
+| `EPKYW` | 跨越速运 / 跨越物流（KYE） | 高 | 开机动画显示 KYE Logo；预装 `com.oxbix.spanlogistics`（跨越速运）、`com.internalkye.im`（跨声） |
+| `EPECE` | EC / 六度人和 | 高 | 开机动画为 EC Logo 及“连接改变生意”；预装 `com.eclite.activity` |
+| `EPTBK` | 中国太平洋保险 / 太保科技 | 高 | 开机动画显示“中国太平洋保险”；预装 `com.cpic.mdmclient`（海豚慧） |
+| `EPSDL` | 北京城管 / 时代凌宇项目 | 高 | `mi_ext` 预装执法城管通 `com.timeloit.portal`、京办 `com.jdee.gwork`；授权包仅 `com.timeloit.portal`；标签拆解为 SDLY（时代凌宇）+ BJCG（北京城管） |
+| `EPCMC` | 中国移动（移动云电脑定制版） | 高 | 开机动画显示“中国移动 云电脑”；预装 `com.cmss.cloudcomputer.tablet`；证书主体为中国移动云能力中心；`LZXY` 子项目待确认 |
+| `EPXDJ` | 信大捷安安全定制 / 中国移动河南社区报备项目 | 中高 | 开机动画为中国移动 5G+“社区报备”；预装 `com.xdja.safeclient`、`henanreport`（社区报备）、`com.cmri.ercs.yqx`（移动办公） |
+| `EPYXE` | 鱼汛工作手机（北京鱼汛软件技术有限公司） | 高 | 预装 `com.viapalm.kidcares.wxphone`（数据分析）；APK 内域名指向 `yxgzsj.com` |
+| `EPXYE` | 鱼汛工作手机（北京鱼汛软件技术有限公司） | 高 | 同 `EPYXE`，许可证相同，域名指向 `yxgzsj.com` |
+| `EPYFA` | 上海雍繁数据科技（脉客丰 / 脉客丰 EDU） | 高 | 预装 `com.qiadao.srobot`（脉客丰 EDU）；证书 CN 为 `qiadao`；域名含 `amfuture.cn`；标签 YFAN 对应“雍繁” |
+| `EPSXH` | 北京首选互通科技有限公司（首选互通 / 首选工作手机） | 高 | 预装 `com.sx.sxassistant`（首选工作手机）等；证书主体为 `ShouXuanHuTong`；底层域名含 `dustess.com` |
+| `EPCJC` | 疑似长江存储（YMTC） | 中 | 仅见定制安全中心 `MIUISecurityCenter_ep_cjcc_U`；`CJCC` 与长江存储拼音首字母一致；包内无企业名称，需台账确认 |
+| `EPTKG` | 待确认（政企标准版通用定制） | 低 | 无定制 App/Logo；`persist.sys.mi.ep.versionName=政企标准版`；许可证 `rf70i88166rw9s10` |
+| `EPLTE` | 待确认 | 低 | 无定制 App/Logo/许可证；原厂开机动画；`branches` 表无独立记录 |
+| `EPTLY` | 待确认 | 低 | 无定制 App/Logo；许可证 `1u3fpi004y0z9v4l`；原厂开机动画 |
+| `EPTLE` | 待确认 | 低 | 旧 `.new.dat.br` 包；system/product/vendor 均为原厂应用和原厂 MI 动画，无企业标识 |
+
 ### 安装包文件名
 
 - **Recovery 包**：`miui_<设备名>Global_<版本号>_<10位哈希>_<Android版本>.zip`
