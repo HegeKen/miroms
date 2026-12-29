@@ -859,6 +859,7 @@ MySQL (InnoDB, utf8mb4); table structure and field meanings are in `db_structure
 | `xfu_full.py` | Local HTML verification |
 | `get_current_fastboot.py` | Fetch current Fastboot package info |
 | `mgc_fastboot.py` | Xiaomi community API fetch |
+| `mgc_community.py` | Xiaomi global community crawler: phone list → per-phone recovery ROMs + all fastboot packages, detects unrecorded ROMs |
 | `fetch_changelog.py` | Fetch multilingual changelogs and recovery packages; `--probe` reports which locales the API really translates, `--langs` selects locales, `--force` also stores English fallbacks, `--verify` checks and corrects existing logs against the official API (`--verify-only` / `--verify-limit` / `--max-id` for batching) |
 | `aspatch.py` | Extract Android Security Patch dates |
 | `test.py` | Debug / verification script (not part of the pipeline) |

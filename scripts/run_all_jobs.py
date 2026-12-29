@@ -21,6 +21,7 @@ SCRIPTS = [
 	"xfu_full.py",
 	"mut_rss.py",
 	"mgc_fastboot.py",
+	"mgc_community.py",
 	"get_current_fastboot.py",
 	"aspatch.py",
 	"fetch_changelog.py",

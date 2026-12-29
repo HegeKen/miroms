@@ -58,26 +58,6 @@ ROM_INFO_SQL = (
 	"FROM roms WHERE id = %s"
 )
 
-# 请求表单里接口真正读取的区域字段是小写 r（HyperOSForm 模板默认 "CN"）。
-# 历史实现误写成大写 R，导致所有请求都按 CN 查询、国际/EEA 机型拿不到日志。
-# 取值：CN / GL 沿用接口模板与 miroms/firmware.py 的 OTA 请求，其余区域用 roms.region 原值
-# （如 mist_eea_global → eea）。若接口要求大写，只需改这张表：
-REGION_FIELD_OVERRIDES = {'cn': 'CN', 'global': 'GL'}
-
-
-def region_field(region: str) -> str:
-	"""把数据库 roms.region 映射为请求表单的 r 字段"""
-	code = str(region or '').strip().lower()
-	return REGION_FIELD_OVERRIDES.get(code, code)
-
-
-def os_replace(ver: str) -> str:
-	"""版本号 OS1 替换为 V816"""
-	if 'OS1' in ver:
-		return ver.replace('OS1', 'V816')
-	return ver
-
-
 def print_target() -> None:
 	"""打印实际连接的数据库，避免「脚本跑完但看的是另一个库」"""
 	try:
@@ -118,25 +98,20 @@ def verify_columns(locales: list[dict]) -> None:
 
 
 def build_changelog_form(info: dict) -> dict:
-	"""构造与语种无关的请求表单；同一 ROM 的多个语种复用同一份，仅替换 l"""
-	form = dict(common.HyperOSForm)
+	"""构造与语种无关的请求表单；同一 ROM 的多个语种复用同一份，仅替换 l
 
-	form['d'] = info['code']
-	# 接口读取的是小写 r（区域）；大写 R 是历史误加字段，已移除
-	form['r'] = region_field(info['region'])
-	form['b'] = info['branch']
-	form['pn'] = info['code'].split('_global')[0] if '_global' in info['code'] else info['code']
-	form['c'] = info['android']
-	form['sdk'] = common.sdk.get(info['android'], '36')
-	form['p'] = info['device']
-	form['options'] = dict(form.get('options', {}))
-	# zone 直接取数据库 roms.zone（1=中国、2=国际），不按 region 推断
-	form['options']['zone'] = info['zone']
-	form['options']['cv'] = os_replace(info['version'])
-	form['v'] = os_replace(info['version'])
-	form['ov'] = os_replace(info['version'])
-
-	return form
+	统一复用 FirmwareParser.build_ota_form，避免与 OTA 检测脚本的字段
+	（v 的 MIUI- 前缀、obv、A 版本分支 b、c 大版本号、_global 设备指纹等）再次分叉。
+	"""
+	return common.FirmwareParser.build_ota_form(
+		info.get('device') or '',
+		info.get('code') or '',
+		info.get('region') or '',
+		info.get('branch') or 'F',
+		info.get('zone'),
+		info.get('android') or '',
+		info.get('version') or '',
+	)
 
 
 def get_changelog_for_device(info: dict, lang: str, form: dict | None = None) -> dict | None:

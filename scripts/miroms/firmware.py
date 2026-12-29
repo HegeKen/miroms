@@ -183,8 +183,16 @@ class FirmwareParser:
 
 				miotaV3.php 要求把 HyperOSForm 模板里的固定字段一并带上：只发 d / obv / c
 				这类少量字段时服务端认不出请求，只会回一个没有 LatestRom 的 patchInfo
-				（表现为「检测不到新版本」）。这里的表单与 fetch_changelog.py、Android 端
-				OtaApi.kt 完全一致，只是换成了当前机型 / 分支 / 版本。
+				（表现为「检测不到新版本」）。机型/版本相关字段按系统更新 9.7.5
+				（com.android.updater 的 UpdateChecker）真实逻辑对齐：
+				- v  = "MIUI-" + Build.VERSION.INCREMENTAL（HyperOS 1 内部增量仍为 V816.x）
+				- ov = ro.mi.os.version.incremental（原始版本号，OS1 不替换）
+				- c  = Build.VERSION.RELEASE（大版本号，如 15 / 17，不带 .0）
+				- obv 仅 HyperOS 版本携带；Android Go (A*) / MIUI 无 ro.mi.os.version.name，省略
+				- b  = F/X：K0() 只把 V/OS 开头视为正式版，Android Go 的 A 版本走 X 分支
+				- mod_device 含 _global 的分支不发送 i / i2 / p / options.hashId
+				- pn 真实来源是 Build.PRODUCT，库里只有分支代号，继续用去掉 _global 的 code
+				  近似（服务端实测不校验）
 				返回字典（CryptoManager.encrypt 可直接加密字典）。
 
 				branch 为分支类型（F=正式版 / X=开发版），不是 ROM 标签。
@@ -193,23 +201,41 @@ class FirmwareParser:
 				form["options"] = dict(form.get("options") or {})
 
 				android_ver = android or "14"
+				android_major = android_ver.split(".")[0] or "14"
 				region_code = (region or "").strip().lower()
 				ver = (version or "").strip()
 				os_ver = ver.replace("OS1", "V816") if "OS1" in ver else ver
 
+				branch_code = branch if branch in ("F", "X") else "F"
+				if branch_code == "F" and ver.startswith("A"):
+						branch_code = "X"
+
 				form.update({
-						"b": branch if branch in ("F", "X") else "F",
-						"c": android_ver,
+						"b": branch_code,
+						"c": android_major,
 						"sdk": VersionUtils.sdk_version(android_ver),
 						"d": code,
 						"p": device or code,
 						"pn": code.split("_global")[0] if "_global" in code else code,
 						"r": cls.REGION_FIELDS.get(region_code, region_code or "GL"),
 						"l": "zh_CN" if region_code == "cn" else "en_US",
-						"v": os_ver,
-						# ov 保留原始版本号（OS1.x 不替换），便于回查 roms.version
+						"v": "MIUI-" + os_ver,
+						# ov 保留原始版本号（OS1.x 不替换），与 ro.mi.os.version.incremental 一致
 						"ov": ver,
 				})
+
+				# obv 对应 ro.mi.os.version.name（仅 OS 开头才有值）
+				if ver.startswith("OS"):
+						form["obv"] = ".".join(ver.split(".")[:2])
+				else:
+						form.pop("obv", None)
+
+				# mod_device 含 _global 时系统更新 APK 不发送这些设备指纹字段
+				if "_global" in (code or ""):
+						for key in ("i", "i2", "p"):
+								form.pop(key, None)
+						form["options"].pop("hashId", None)
+
 				form["options"]["zone"] = (int(zone) if str(zone).strip().isdigit()
 																			else (1 if region_code == "cn" else 2))
 				form["options"]["cv"] = os_ver
